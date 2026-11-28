@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mitra Safarinejadian — AI Engineer | LLM Systems &amp; Computer Vision</title>
+  <meta name="description" content="Interactive AI Engineer Portfolio of Mitra Safarinejadian — LLM Systems, Agentic Workflows, RAG Pipelines, and Computer Vision." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (Mono/Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', '"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ink: {
+              DEFAULT: '#141315',
+              muted: '#5A585D',
+              soft: '#827E85',
+            },
+            mist: {
+              light: '#EAEAEB',
+              mid: '#DCDCE0',
+              warm: '#EAE9E7',
+              blush: '#D6B6A3',
+              terracotta: '#B49482',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & ATMOSPHERIC MIST CANVAS
+       ========================================================================== */
+    :root {
+      --canvas-top: #eaeaea;
+      --canvas-mid: #dcdce0;
+      --canvas-body: #eae9e7;
+      --ink-primary: #141315;
+      --ink-muted: #5a585d;
+      --ink-soft: #827e85;
+      --blush: #d6b6a3;
+      --terracotta: #b49482;
+      --glass-bg: rgba(255, 255, 255, 0.66);
+      --glass-border: rgba(20, 19, 21, 0.085);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--canvas-body);
+      color: var(--ink-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Ambient Drifting Mist Layer */
+    .ambient-mist-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(180deg, #eaeaeb 0%, #dcdce0 42%, #eae9e7 100%);
+    }
+
+    .mist-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.58;
+      will-change: transform;
+    }
+
+    .mist-orb-1 {
+      width: 56vw;
+      height: 56vw;
+      top: -18vw;
+      left: -10vw;
+      background: radial-gradient(circle, rgba(255, 248, 240, 0.96) 0%, rgba(234, 234, 235, 0) 70%);
+      animation: mistDriftA 28s ease-in-out infinite alternate;
+    }
+
+    .mist-orb-2 {
+      width: 50vw;
+      height: 50vw;
+      top: 10vh;
+      right: -14vw;
+      background: radial-gradient(circle, rgba(208, 214, 224, 0.74) 0%, rgba(220, 220, 224, 0) 72%);
+      animation: mistDriftB 34s ease-in-out infinite alternate;
+    }
+
+    .mist-orb-3 {
+      width: 46vw;
+      height: 46vw;
+      bottom: -14vh;
+      left: 24vw;
+      background: radial-gradient(circle, rgba(214, 182, 163, 0.30) 0%, rgba(234, 233, 231, 0) 72%);
+      animation: mistDriftC 32s ease-in-out infinite alternate;
+    }
+
+    @keyframes mistDriftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(5vw, 3vh, 0) scale(1.07); }
+    }
+    @keyframes mistDriftB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-4vw, 6vh, 0) scale(1.06); }
+    }
+    @keyframes mistDriftC {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(4vw, -5vh, 0) scale(1.09); }
+    }
+
+    /* Fine Editorial Film-Grain Overlay (SVG Fractal Noise) */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.036;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       2. FROSTED PORCELAIN GLASS & POINTER-TRACKING OPTICAL RIM GLOW
+       ========================================================================== */
+    .glass-surface {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.72) inset,
+        0 12px 32px -16px rgba(20, 19, 21, 0.09);
+    }
+
+    .glow-card {
+      position: relative;
+      isolation: isolate;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+    }
+
+    .glow-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        380px circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(255, 248, 240, 0.7),
+        rgba(103, 232, 249, 0.13) 30%,
+        rgba(165, 180, 252, 0.11) 55%,
+        rgba(253, 186, 116, 0.09) 75%,
+        transparent 100%
+      );
+      z-index: 0;
+    }
+
+    .glow-card::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        240px circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(255, 248, 240, 0.95),
+        rgba(103, 232, 249, 0.85) 28%,
+        rgba(165, 180, 252, 0.75) 54%,
+        rgba(253, 186, 116, 0.8) 78%,
+        transparent 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      z-index: 2;
+    }
+
+    .glow-card:hover::before,
+    .glow-card:hover::after {
+      opacity: 1;
+    }
+
+    .glow-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Dark Obsidian Primary Buttons with Optical Iridescent Edge Glow */
+    .obsidian-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: #141315;
+      color: #f8f8f9;
+      border-radius: 9999px;
+      isolation: isolate;
+      overflow: visible;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      box-shadow: 0 8px 22px -10px rgba(20, 19, 21, 0.45);
+    }
+
+    .obsidian-btn::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      pointer-events: none;
+      opacity: 0;
+      filter: blur(10px);
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        105px circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(255, 248, 240, 0.95),
+        rgba(103, 232, 249, 0.72) 32%,
+        rgba(165, 180, 252, 0.62) 60%,
+        rgba(253, 186, 116, 0.68) 85%,
+        transparent 100%
+      );
+      z-index: -1;
+    }
+
+    .obsidian-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      padding: 1.5px;
+      pointer-events: none;
+      opacity: 0.28;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        115px circle at var(--gx, 50%) var(--gy, 50%),
+        #fff8f0 0%,
+        #67e8f9 30%,
+        #a5b4fc 58%,
+        #fdba74 82%,
+        rgba(255, 255, 255, 0.14) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      z-index: 2;
+    }
+
+    .obsidian-btn:hover::before { opacity: 0.88; }
+    .obsidian-btn:hover::after { opacity: 1; }
+    .obsidian-btn:hover { transform: translateY(-1px); }
+    .obsidian-btn:active { transform: translateY(0px) scale(0.985); }
+
+    /* Frosted Light Secondary Button */
+    .frosted-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #141315;
+      border: 1px solid rgba(20, 19, 21, 0.11);
+      border-radius: 9999px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .frosted-btn:hover {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(20, 19, 21, 0.24);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -12px rgba(20, 19, 21, 0.15);
+    }
+
+    /* Filter Pill & Skill Badge Glow */
+    .glow-pill {
+      position: relative;
+      transition: all 0.22s ease;
+    }
+    .glow-pill::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 9999px;
+      padding: 1.25px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      background: radial-gradient(
+        80px circle at var(--gx, 50%) var(--gy, 50%),
+        #67e8f9,
+        #a5b4fc 50%,
+        #fdba74 90%,
+        transparent
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+    .glow-pill:hover::after { opacity: 0.95; }
+
+    /* Blog Article Row Subtle Hover Glow Bar */
+    .article-row {
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.28s ease;
+    }
+    .article-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14%;
+      bottom: 14%;
+      width: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #67e8f9, #a5b4fc, #fdba74);
+      opacity: 0;
+      transform: scaleY(0.3);
+      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .article-row:hover::before {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    /* ==========================================================================
+       3. TAB TRANSITIONS, SILHOUETTE BACKDROP & 3D TORNADO WORD CLOUD
+       ========================================================================== */
+    .tab-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .tab-panel.active {
+      display: flex;
+      animation: tabEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes tabEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Artistic Silhouette Backdrop (Right 48% on Desktop, Soft Background on Mobile) */
+    .silhouette-backdrop {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0.30;
+      will-change: transform;
+      transition: opacity 0.35s ease;
+    }
+
+    @media (min-width: 1024px) {
+      .silhouette-backdrop {
+        left: auto;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 48%;
+        opacity: 0.96;
+      }
+    }
+
+    .silhouette-svg {
+      width: min(88vw, 540px);
+      height: min(84vh, 660px);
+      overflow: visible;
+      animation: silhouetteBreathe 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes silhouetteBreathe {
+      0% { transform: scale(1) translateY(0px); }
+      100% { transform: scale(1.028) translateY(-8px); }
+    }
+
+    #vortex-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .vortex-word {
+      position: absolute;
+      top: 0;
+      left: 0;
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity, filter, color;
+      letter-spacing: -0.015em;
+    }
+    .vortex-word.mono-style { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.01em; }
+    .vortex-word.sans-style { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; }
+
+    /* Pulsing Availability Dot */
+    @keyframes warmPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; box-shadow: 0 0 0 0 rgba(224, 146, 108, 0.55); }
+      50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 0 6px rgba(224, 146, 108, 0); }
+    }
+    .status-dot { animation: warmPulse 2.6s ease-in-out infinite; }
+
+    /* Animated SVG Path Flow */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    .svg-flow-line {
+      stroke-dasharray: 4 6;
+      animation: dashFlow 3s linear infinite;
+    }
+
+    /* Typing Indicator Dots */
+    @keyframes typingDot {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+    .typing-dot {
+      animation: typingDot 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    /* ==========================================================================
+       3B. 3D ROTATING SKILL SPHERE (ABOUT ME TAB)
+       ========================================================================== */
+    .skill-sphere-stage {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 310px;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .skill-sphere-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    #skill-sphere-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #skill-sphere-nodes {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .skill-node {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      pointer-events: auto;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transition: filter 0.25s ease;
+    }
+
+    .skill-tile {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(20, 19, 21, 0.1);
+      color: #2b292e;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.85) inset,
+        0 6px 16px -8px rgba(20, 19, 21, 0.16);
+      transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.26s ease,
+        border-color 0.26s ease,
+        color 0.26s ease,
+        box-shadow 0.26s ease;
+    }
+
+    /* Iridescent specular border on hover or category highlight */
+    .skill-tile::after {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      border-radius: 14px;
+      padding: 1.5px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.26s ease;
+      background: linear-gradient(135deg, var(--accent, #67e8f9), #a5b4fc, #fdba74, var(--accent, #67e8f9));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .skill-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #4a474f;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(20, 19, 21, 0.06);
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+
+    .skill-node:hover .skill-tile,
+    .skill-node.is-highlighted .skill-tile {
+      transform: scale(1.22);
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--accent, #141315);
+      border-color: transparent;
+      box-shadow:
+        0 0 0 3px var(--accent-soft, rgba(103, 232, 249, 0.22)),
+        0 10px 26px -4px var(--accent-glow, rgba(103, 232, 249, 0.55));
+    }
+
+    .skill-node:hover .skill-tile::after,
+    .skill-node.is-highlighted .skill-tile::after {
+      opacity: 1;
+    }
+
+    .skill-node:hover .skill-label,
+    .skill-node.is-highlighted .skill-label {
+      color: #141315;
+      background: rgba(255, 255, 255, 0.96);
+      border-color: var(--accent-soft, rgba(20, 19, 21, 0.16));
+      box-shadow: 0 4px 12px -4px var(--accent-glow, rgba(20, 19, 21, 0.18));
+    }
+
+    .skill-node.is-dimmed {
+      filter: grayscale(0.7);
+    }
+
+    /* Modal Transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Refined Scrollbars for Internal Containers (Chat, Detail Panel, Modals) */
+    .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(20, 19, 21, 0.16); border-radius: 999px; }
+    .thin-scroll::-webkit-scrollbar-thumb:hover { background: rgba(20, 19, 21, 0.32); }
+
+    /* Print Styling for Clean CV Export */
+    @media print {
+      body * { visibility: hidden !important; }
+      #cv-printable-area, #cv-printable-area * { visibility: visible !important; }
+      #cv-printable-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #141315 !important;
+        padding: 24px !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen lg:h-screen lg:overflow-hidden flex flex-col selection:bg-[#141315] selection:text-[#EAEAEB]">
+
+  <!-- Atmospheric Mist Canvas & Film Grain -->
+  <div class="ambient-mist-layer" aria-hidden="true">
+    <div class="mist-orb mist-orb-1"></div>
+    <div class="mist-orb mist-orb-2"></div>
+    <div class="mist-orb mist-orb-3"></div>
+  </div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       FLOATING FROSTED GLASS TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="relative z-40 flex-none pt-3.5 pb-2 px-4 sm:px-6">
+    <nav class="max-w-6xl mx-auto glass-surface rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2" aria-label="Primary Navigation">
+      <!-- Brand / Availability -->
+      <button
+        type="button"
+        onclick="switchTab('chatbot')"
+      <!-- 6 Centered Tab Buttons (Desktop) -->
+      <div class="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/45 border border-ink/[0.06]" role="tablist" aria-label="Portfolio Sections">
+        <button type="button" role="tab" data-tab-btn="chatbot" class="tab-nav-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all cursor-pointer">
+          Chatbot
+        </button>
+        <button type="button" role="tab" data-tab-btn="about" class="tab-nav-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all cursor-pointer">
+          About Me
+        </button>
+        <button type="button" role="tab" data-tab-btn="experience" class="tab-nav-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all cursor-pointer">
+          Experience
+        </button>
+        <button type="button" role="tab" data-tab-btn="projects" class="tab-nav-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all cursor-pointer">
+          <span class="hidden lg:inline">Personal </span>Projects
+        </button>
+        <button type="button" role="tab" data-tab-btn="blog" class="tab-nav-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all cursor-pointer">
+          Blog
+        </button>
+        <button type="button" role="tab" data-tab-btn="contact" class="tab-nav-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all cursor-pointer">
+          Contact
+        </button>
+      </div>
+
+      <!-- Right Actions: ⌘K, GitHub, LinkedIn, CV -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          id="open-cmd-btn"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11.5px] font-mono text-ink-muted bg-white/55 hover:bg-white/90 border border-ink/10 transition-all cursor-pointer"
+          title="Command Palette (⌘K)"
+          aria-label="Open Command Palette"
+        >
+          <span>⌘K</span>
+        </button>
+
+        <a
+          href="https://github.com/MitraSafarinejad"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/55 hover:bg-white/90 border border-ink/10 text-ink transition-all"
+          title="GitHub — MitraSafarinejad"
+          aria-label="GitHub Profile"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+
+        <a
+          href="https://linkedin.com/in/mitra-safarinejadian"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/55 hover:bg-white/90 border border-ink/10 text-ink transition-all"
+          title="LinkedIn — Mitra Safarinejadian"
+          aria-label="LinkedIn Profile"
+        >
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+        </a>
+
+        <button
+          id="open-cv-btn"
+          type="button"
+          class="obsidian-btn track-glow text-[12.5px] font-medium px-3.5 sm:px-4 py-1.5 cursor-pointer"
+        >
+          <span>CV</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/60 border border-ink/10 text-ink hover:bg-white/90 transition cursor-pointer"
+          aria-label="Toggle Navigation Menu"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Tab Bar (Quick Pill Switcher on Mobile) -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 glass-surface rounded-2xl p-2">
+      <div class="grid grid-cols-2 gap-1.5">
+        <button type="button" data-tab-btn="chatbot" class="mobile-tab-btn px-3 py-2 rounded-xl text-xs font-medium text-left transition cursor-pointer">01 · Chatbot</button>
+        <button type="button" data-tab-btn="about" class="mobile-tab-btn px-3 py-2 rounded-xl text-xs font-medium text-left transition cursor-pointer">02 · About Me</button>
+        <button type="button" data-tab-btn="experience" class="mobile-tab-btn px-3 py-2 rounded-xl text-xs font-medium text-left transition cursor-pointer">03 · Experience</button>
+        <button type="button" data-tab-btn="projects" class="mobile-tab-btn px-3 py-2 rounded-xl text-xs font-medium text-left transition cursor-pointer">04 · Projects</button>
+        <button type="button" data-tab-btn="blog" class="mobile-tab-btn px-3 py-2 rounded-xl text-xs font-medium text-left transition cursor-pointer">05 · Blog</button>
+        <button type="button" data-tab-btn="contact" class="mobile-tab-btn px-3 py-2 rounded-xl text-xs font-medium text-left transition cursor-pointer">06 · Contact</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN VIEWPORT CONTAINER (6 SEPARATE TABS — NO PAGE SCROLL ON DESKTOP)
+       ======================================================================== -->
+  <main class="relative z-10 flex-1 min-h-0 px-4 sm:px-6 pb-4 sm:pb-5 pt-1 flex flex-col">
+    <div class="max-w-6xl w-full mx-auto flex-1 min-h-0 relative flex flex-col">
+
+      <!-- ====================================================================
+           TAB 1: CHATBOT (2-COLUMN SPLIT: MINIMAL CHAT LEFT + SILHOUETTE RIGHT)
+           ==================================================================== -->
+      <section
+        id="panel-chatbot"
+        data-tab-panel="chatbot"
+        class="tab-panel active relative flex-1 min-h-0 flex-col lg:flex-row lg:items-center justify-center lg:justify-start rounded-3xl overflow-hidden py-2 lg:py-0"
+        aria-label="Ask Mitra's AI Chatbot"
+      >
+        <!-- Artistic Heavily-Blurred Faceless Feminine Silhouette (Right 48% on Desktop) -->
+        <div id="silhouette-parallax" class="silhouette-backdrop z-[2]" aria-hidden="true">
+          <svg class="silhouette-svg" viewBox="0 0 600 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="mistHalo" cx="50%" cy="46%" r="48%">
+                <stop offset="0%" stop-color="#D6B6A3" stop-opacity="0.34" />
+                <stop offset="45%" stop-color="#C9C5C2" stop-opacity="0.20" />
+                <stop offset="100%" stop-color="#EAEAEB" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="espressoHair" x1="260" y1="115" x2="355" y2="660" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#171314" stop-opacity="0.96" />
+                <stop offset="42%" stop-color="#1E1718" stop-opacity="0.90" />
+                <stop offset="78%" stop-color="#141112" stop-opacity="0.88" />
+                <stop offset="100%" stop-color="#141112" stop-opacity="0.08" />
+              </linearGradient>
+              <radialGradient id="warmBlushHaze" cx="46%" cy="42%" r="52%">
+                <stop offset="0%" stop-color="#E1C2AE" stop-opacity="0.88" />
+                <stop offset="48%" stop-color="#D6B6A3" stop-opacity="0.72" />
+                <stop offset="82%" stop-color="#B49482" stop-opacity="0.38" />
+                <stop offset="100%" stop-color="#B49482" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="neckWarmth" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#D6B6A3" stop-opacity="0.65" />
+                <stop offset="65%" stop-color="#B49482" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#171314" stop-opacity="0" />
+              </radialGradient>
+              <filter id="heavyBlur" x="-45%" y="-45%" width="190%" height="190%">
+                <feGaussianBlur stdDeviation="32" />
+              </filter>
+              <filter id="ultraBlur" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="44" />
+              </filter>
+              <filter id="softBlushBlur" x="-45%" y="-45%" width="190%" height="190%">
+                <feGaussianBlur stdDeviation="27" />
+              </filter>
+              <filter id="motionSmear" x="-50%" y="-40%" width="200%" height="180%">
+                <feGaussianBlur stdDeviation="40 16" />
+              </filter>
+            </defs>
+            <ellipse cx="305" cy="340" rx="260" ry="290" fill="url(#mistHalo)" />
+            <g filter="url(#motionSmear)" opacity="0.58">
+              <path d="M235 162 C270 120, 355 125, 386 184 C416 242, 424 316, 408 408 C394 495, 426 575, 412 655 L202 655 C195 572, 224 474, 214 388 C205 304, 198 205, 235 162 Z" fill="#1C1617" />
+            </g>
+            <g filter="url(#heavyBlur)">
+              <path d="M282 126 C344 122, 396 164, 404 234 C412 302, 404 374, 426 446 C446 512, 444 596, 428 672 L206 672 C214 584, 224 504, 240 432 C254 370, 224 328, 224 260 C224 190, 238 130, 282 126 Z" fill="url(#espressoHair)" />
+              <path d="M262 396 C222 418, 196 472, 188 552 L176 680 L454 680 L442 548 C434 466, 396 418, 352 398 C328 386, 286 384, 262 396 Z" fill="#171314" opacity="0.92" />
+            </g>
+            <g filter="url(#softBlushBlur)">
+              <ellipse cx="268" cy="256" rx="54" ry="68" transform="rotate(-10 268 256)" fill="url(#warmBlushHaze)" />
+              <ellipse cx="294" cy="364" rx="44" ry="48" fill="url(#neckWarmth)" />
+            </g>
+            <g filter="url(#heavyBlur)" opacity="0.88">
+              <path d="M266 138 C328 130, 382 168, 388 232 C394 294, 376 346, 384 410 C392 478, 404 560, 392 644 L266 644 C274 552, 278 468, 286 402 C294 338, 316 306, 312 246 C308 196, 258 188, 240 184 C244 158, 250 142, 266 138 Z" fill="#141011" />
+            </g>
+            <g filter="url(#ultraBlur)">
+              <ellipse cx="310" cy="685" rx="230" ry="70" fill="#EAEAEB" opacity="0.82" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- 60fps 3D Helical Tornado AI Word Cloud Orbiting the Right Silhouette -->
+        <div id="vortex-container" class="z-[3]" aria-hidden="true"></div>
+
+        <!-- LEFT COLUMN (~52% Desktop): Minimal Editorial Heading + Ultra-Clean Frosted Chatbox -->
+        <div class="relative z-20 w-full lg:w-[52%] flex flex-col justify-center lg:pr-6">
+          <!-- Minimal Editorial Heading Above Chatbox -->
+          <div class="mb-5 text-center lg:text-left px-1">
+            <h1 class="font-display font-semibold text-2xl sm:text-3xl lg:text-[34px] tracking-[-0.025em] text-ink leading-tight">
+              Hi, I’m <span class="text-[#9E7B67]">Mitra Safarinejadian</span>
+            </h1>
+            <p class="font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-ink-soft mt-1.5">
+              AI Engineer · LLM Systems &amp; Computer Vision
+            </p>
+          </div>
+
+          <!-- Ultra-Minimal Frosted Porcelain Chatbox (No Cluttered Header/Toolbar) -->
+          <div class="glass-surface rounded-3xl h-[470px] sm:h-[490px] flex flex-col p-4 sm:p-5 bg-white/[0.64] shadow-[0_24px_60px_-26px_rgba(20,19,21,0.14)]">
+            <!-- Messages Area with Quiet Centered Empty State -->
+            <div id="chat-messages" class="flex-1 min-h-0 overflow-y-auto thin-scroll px-1 py-2 space-y-3.5 flex flex-col">
+              <div id="chat-empty-state" class="m-auto text-center px-4 select-none">
+                <p class="text-base sm:text-[17px] font-normal text-ink-soft tracking-[-0.01em]">
+                  Ask me anything about Mitra...
+                </p>
+              </div>
+            </div>
+
+            <!-- Centered Compact 1–2 Word Pills + Clean Input Bar -->
+            <div class="flex-none pt-3 space-y-3">
+              <!-- 4 Ultra-Clean Centered Pills -->
+              <div id="suggested-prompts" class="flex flex-wrap items-center justify-center gap-2">
+                <!-- Populated from PORTFOLIO_DATA.suggestedPrompts -->
+              </div>
+
+              <!-- Sleek Single Input Bar -->
+              <form id="chat-form" class="relative flex items-center">
+                <input
+                  id="chat-input"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Ask anything about Mitra..."
+                  class="w-full pl-4 pr-12 py-3 rounded-full bg-white/75 border border-ink/[0.11] text-sm text-ink placeholder:text-ink-soft focus:outline-none focus:border-ink/30 focus:bg-white/95 transition"
+                />
+                <button
+                  id="chat-send-btn"
+                  type="submit"
+                  class="obsidian-btn track-glow absolute right-1.5 w-8 h-8 flex items-center justify-center shrink-0 cursor-pointer"
+                  aria-label="Send Message"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 2: ABOUT ME (12-COLUMN SINGLE-VIEWPORT LAYOUT ON DESKTOP)
+           ==================================================================== -->
+      <section
+        id="panel-about"
+        data-tab-panel="about"
+        class="tab-panel flex-1 min-h-0 flex-col lg:justify-center py-2 lg:py-1"
+        aria-label="About Mitra Safarinejadian"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 lg:h-full lg:max-h-[700px] items-stretch">
+
+          <!-- Left Column (5 cols): Bio + Education + Direct Contact Bar -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-4 min-h-0">
+            <!-- Bio Card -->
+            <div class="glass-surface glow-card track-glow rounded-3xl p-5 sm:p-6">
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C6D5B] mb-1.5">About Me</p>
+              <h2 class="font-display font-semibold text-2xl sm:text-[26px] tracking-tight text-ink mb-3 leading-tight">
+                Bridging Applied Research &amp; Production AI
+              </h2>
+              <div id="about-bio" class="space-y-3 text-[13.5px] sm:text-sm text-ink-muted leading-relaxed">
+                <!-- Populated from PORTFOLIO_DATA -->
+              </div>
+            </div>
+
+            <!-- Compact Education Cards -->
+            <div id="about-education" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+              <!-- Populated from PORTFOLIO_DATA.education -->
+            </div>
+
+            <!-- Compact Direct Contact Strip -->
+            <div class="glass-surface rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+              <button
+                id="copy-email-btn"
+                type="button"
+                class="obsidian-btn track-glow px-3.5 py-2 text-xs font-medium cursor-pointer"
+                title="Copy email address"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-6 12h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2Z" />
+                </svg>
+                <span>mitrasafarinejad@gmail.com</span>
+              </button>
+              <div class="flex items-center gap-3 text-[11.5px] font-mono text-ink-muted pr-1">
+                <span>Shiraz, Iran</span>
+                <span class="text-ink/25">·</span>
+                <a href="tel:+989177529281" class="hover:text-ink transition">+98 917 752 9281</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column (7 cols): Interactive 3D Rotating Skill Sphere + Selected Courses Strip -->
+          <div class="lg:col-span-7 flex flex-col justify-between gap-4 min-h-0">
+            <!-- Frosted Glass 3D Skill Sphere Card -->
+            <div id="skill-sphere-card" class="glass-surface glow-card track-glow rounded-3xl p-4 sm:p-5 flex-1 min-h-[380px] lg:min-h-0 flex flex-col justify-between overflow-hidden">
+              <!-- Compact Header + Interactive Category Filter Pills -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-ink/[0.06] flex-none">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#B49482]"></span>
+                  <h3 class="font-display font-semibold text-[15px] text-ink tracking-tight">Tech Stack &amp; Skills</h3>
+                </div>
+                <div id="skill-sphere-filters" class="flex flex-wrap items-center gap-1">
+                  <!-- Populated dynamically: All, LLM & Agents, Backend & Data, Evals & MLOps, Vision & DL -->
+                </div>
+              </div>
+
+              <!-- 3D Wireframe Canvas + Orbiting Skill Nodes -->
+              <div id="skill-sphere-stage" class="skill-sphere-stage" aria-label="Interactive 3D Rotating Skill Sphere">
+                <canvas id="skill-sphere-canvas"></canvas>
+                <div id="skill-sphere-nodes"></div>
+              </div>
+
+              <!-- Subtle Bottom Category Badge / Interaction Hint -->
+              <div class="pt-2 border-t border-ink/[0.06] flex items-center justify-between gap-2 text-[11px] font-mono text-ink-soft flex-none">
+                <div id="skill-sphere-tooltip" class="flex items-center gap-2 min-w-0 truncate">
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink/30 shrink-0"></span>
+                  <span class="truncate">Hover a skill to inspect · Drag to spin globe</span>
+                </div>
+                <span class="hidden sm:inline shrink-0 text-[10px] uppercase tracking-wider text-ink-soft/80">20 Core Skills</span>
+              </div>
+            </div>
+
+            <!-- Compact Selected Courses Strip -->
+            <div class="glass-surface rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="font-mono text-[10.5px] uppercase tracking-[0.15em] text-ink-muted">Selected Courses &amp; Optimization</span>
+                <span class="font-mono text-[10px] text-ink-soft">DataCamp · Coursera</span>
+              </div>
+              <div id="courses-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                <!-- Populated from PORTFOLIO_DATA.courses -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 3: EXPERIENCE (MASTER-DETAIL TWO-COLUMN, ZERO PAGE SCROLL ON DESKTOP)
+           ==================================================================== -->
+      <section
+        id="panel-experience"
+        data-tab-panel="experience"
+        class="tab-panel flex-1 min-h-0 flex-col lg:justify-center py-2 lg:py-1"
+        aria-label="Work Experience Case Studies"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 lg:h-full lg:max-h-[700px] items-stretch">
+
+          <!-- Left Column (4 cols): 4 Selectable Company Cards -->
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <div class="px-1">
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C6D5B]">Career Track · 2020 – Present</p>
+              <h2 class="font-display font-semibold text-2xl tracking-tight text-ink">Work Experience</h2>
+            </div>
+
+            <div id="experience-selector" class="flex flex-col gap-2.5 flex-1 justify-between">
+              <!-- 4 Selectable Company Cards rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Right Column (8 cols): Rich Case Study Detail Panel -->
+          <div class="lg:col-span-8 min-h-0 flex flex-col">
+            <div id="experience-detail" class="glass-surface glow-card track-glow rounded-3xl p-5 sm:p-7 flex-1 min-h-0 flex flex-col justify-between overflow-y-auto thin-scroll">
+              <!-- Selected Company Case Study rendered dynamically -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 4: PERSONAL PROJECTS (MODULAR GITHUB SHOWCASE)
+           ==================================================================== -->
+      <section
+        id="panel-projects"
+        data-tab-panel="projects"
+        class="tab-panel flex-1 min-h-0 flex-col py-2 lg:py-1"
+        aria-label="Personal Projects"
+      >
+        <!-- Compact Header + Category Filter Pills -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 flex-none">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C6D5B] mb-1">Open-Source &amp; Roadmap</p>
+            <h2 class="font-display font-semibold text-2xl sm:text-3xl tracking-tight text-ink">
+              Personal Projects
+            </h2>
+          </div>
+
+          <div id="project-filters" class="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-full glass-surface self-start sm:self-auto">
+            <!-- Filter buttons rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- 3-Column Frosted Glass Project Cards Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 flex-1 min-h-0 items-stretch lg:max-h-[540px]">
+          <!-- Cards populated from PORTFOLIO_DATA.projects -->
+        </div>
+
+        <!-- Subtle Footer Note inside Projects Tab -->
+        <div class="mt-4 pt-3 border-t border-ink/[0.06] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-ink-soft flex-none">
+          <span>Click any project card to inspect architecture, trade-offs &amp; demo media.</span>
+          <a href="https://github.com/MitraSafarinejad" target="_blank" rel="noopener noreferrer" class="text-ink hover:underline underline-offset-4">
+            github.com/MitraSafarinejad ↗
+          </a>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 5: BLOG (TECHNICAL WRITING & FIELD NOTES)
+           ==================================================================== -->
+      <section
+        id="panel-blog"
+        data-tab-panel="blog"
+        class="tab-panel flex-1 min-h-0 flex-col py-2 lg:py-1"
+        aria-label="Technical Blog and Field Notes"
+      >
+        <!-- Compact Header + Topic Filter Pills -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 flex-none">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C6D5B] mb-1">Writing &amp; Engineering Notes</p>
+            <h2 class="font-display font-semibold text-2xl sm:text-3xl tracking-tight text-ink">
+              Technical Blog
+            </h2>
+          </div>
+
+          <div id="blog-filters" class="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-full glass-surface self-start sm:self-auto">
+            <!-- Topic filter buttons rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Editorial Article Feed inside Frosted Glass Surface -->
+        <div class="glass-surface rounded-3xl flex-1 min-h-0 overflow-y-auto thin-scroll lg:max-h-[540px] flex flex-col">
+          <div id="blog-list" class="divide-y divide-ink/[0.07]">
+            <!-- Populated dynamically from PORTFOLIO_DATA.blog -->
+          </div>
+        </div>
+
+        <!-- Subtle Footer Hint -->
+        <div class="mt-4 pt-3 border-t border-ink/[0.06] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-ink-soft flex-none">
+          <span>Select any article to read full architecture notes &amp; Python reference snippets.</span>
+          <span class="text-ink-muted">LLM Systems · RAG · Computer Vision</span>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 6: CONTACT (DIRECT CHANNELS + QUICK MESSAGE FORM)
+           ==================================================================== -->
+      <section
+        id="panel-contact"
+        data-tab-panel="contact"
+        class="tab-panel flex-1 min-h-0 flex-col lg:justify-center py-2 lg:py-1"
+        aria-label="Contact Mitra Safarinejadian"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 lg:h-full lg:max-h-[650px] items-stretch">
+
+          <!-- Left Column (5 cols): Direct Contact Channels & Availability -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+            <div class="glass-surface glow-card track-glow rounded-3xl p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+              <div class="space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/75 border border-ink/[0.08]">
+                  <span class="w-2 h-2 rounded-full bg-[#E0926C] status-dot"></span>
+                  <span class="font-mono text-[10.5px] uppercase tracking-wider text-ink-muted">Open to AI Engineering Roles</span>
+                </div>
+                <h2 class="font-display font-semibold text-2xl sm:text-3xl tracking-tight text-ink leading-tight">
+                  Let’s architect something intelligent together.
+                </h2>
+                <p class="text-[13.5px] text-ink-muted leading-relaxed">
+                  Available for senior AI engineering roles, LLM &amp; agentic system architecture, and applied computer vision consulting.
+                </p>
+              </div>
+
+              <!-- Direct Action Buttons -->
+              <div class="space-y-3">
+                <button
+                  id="contact-page-copy-email"
+                  type="button"
+                  class="obsidian-btn track-glow w-full justify-between px-4 py-3 text-xs sm:text-[13px] font-medium cursor-pointer"
+                >
+                  <span class="inline-flex items-center gap-2 truncate">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-6 12h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2Z" />
+                    </svg>
+                    <span class="truncate">mitrasafarinejad@gmail.com</span>
+                  </span>
+                  <span class="font-mono text-[10.5px] text-white/70 shrink-0">Copy</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a
+                    href="https://linkedin.com/in/mitra-safarinejadian"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="frosted-btn py-2.5 text-xs font-medium"
+                  >
+                    <span>LinkedIn ↗</span>
+                  </a>
+                  <a
+                    href="https://github.com/MitraSafarinejad"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="frosted-btn py-2.5 text-xs font-medium"
+                  >
+                    <span>GitHub ↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Location & Phone Metadata -->
+              <div class="pt-4 border-t border-ink/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-ink-muted">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-[#B49482]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                  </svg>
+                  Shiraz, Iran (Remote-ready)
+                </span>
+                <a href="tel:+989177529281" class="hover:text-ink transition">+98 917 752 9281</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column (7 cols): Frosted Quick Message Form -->
+          <div class="lg:col-span-7 flex flex-col">
+            <div class="glass-surface glow-card track-glow rounded-3xl p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div class="mb-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C6D5B]">Direct Message</p>
+                  <h3 class="font-display font-semibold text-xl text-ink">Send a Note</h3>
+                </div>
+                <button
+                  id="contact-page-cv-btn"
+                  type="button"
+                  class="frosted-btn px-3.5 py-1.5 text-xs font-mono cursor-pointer"
+                >
+                  <span>Download CV ↗</span>
+                </button>
+              </div>
+
+              <form id="contact-form" class="flex-1 flex flex-col justify-between gap-4">
+                <div class="space-y-3.5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label for="cf-name" class="block font-mono text-[10.5px] uppercase tracking-wider text-ink-muted mb-1.5">Name</label>
+                      <input id="cf-name" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-ink/10 text-sm text-ink placeholder:text-ink-soft focus:outline-none focus:border-ink/40 transition" />
+                    </div>
+                    <div>
+                      <label for="cf-email" class="block font-mono text-[10.5px] uppercase tracking-wider text-ink-muted mb-1.5">Email</label>
+                      <input id="cf-email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-ink/10 text-sm text-ink placeholder:text-ink-soft focus:outline-none focus:border-ink/40 transition" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="cf-topic" class="block font-mono text-[10.5px] uppercase tracking-wider text-ink-muted mb-1.5">Topic</label>
+                    <select id="cf-topic" class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-ink/10 text-sm text-ink focus:outline-none focus:border-ink/40 transition">
+                      <option value="AI Engineering Role">AI Engineering Role / Opportunity</option>
+                      <option value="LLM & Agentic Consulting">LLM, RAG &amp; Agentic Architecture</option>
+                      <option value="Computer Vision Project">Computer Vision / Research Collaboration</option>
+                      <option value="General Inquiry">General Inquiry</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="cf-message" class="block font-mono text-[10.5px] uppercase tracking-wider text-ink-muted mb-1.5">Message</label>
+                    <textarea id="cf-message" rows="4" required placeholder="Tell me about your team, AI system, or collaboration idea..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-ink/10 text-sm text-ink placeholder:text-ink-soft focus:outline-none focus:border-ink/40 transition resize-none"></textarea>
+                  </div>
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                  <span id="contact-form-status" class="text-xs font-mono text-ink-muted">Replies typically within 24 hours.</span>
+                  <button type="submit" class="obsidian-btn track-glow px-6 py-2.5 text-xs sm:text-[13px] font-medium cursor-pointer">
+                    <span>Send Message →</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       MODALS: PROJECT CASE STUDY, ARTICLE READER, PRINTABLE CV, ⌘K PALETTE
+       ======================================================================== -->
+
+  <!-- 1. Project Case Study Modal -->
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/35 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-panel glass-surface bg-[#F6F5F3]/95 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto thin-scroll p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="pm-category" class="font-mono text-[11px] uppercase tracking-widest text-[#8C6D5B]"></span>
+            <span class="text-ink/25">·</span>
+            <span id="pm-status" class="font-mono text-[11px] px-2 py-0.5 rounded-full"></span>
+          </div>
+          <h3 id="pm-title" class="font-display font-semibold text-2xl sm:text-3xl text-ink leading-tight"></h3>
+        </div>
+        <button type="button" data-close-modal="project-modal" class="w-9 h-9 rounded-full bg-ink/5 hover:bg-ink/10 flex items-center justify-center text-ink transition shrink-0 cursor-pointer" aria-label="Close modal">✕</button>
+      </div>
+
+      <!-- Dedicated Media / Architecture Diagram / Demo GIF or Video Slot -->
+      <div id="pm-media-slot" class="rounded-2xl bg-white/80 border border-ink/[0.08] p-4 mb-5 flex flex-col items-center justify-center min-h-[150px] overflow-hidden"></div>
+
+      <div class="space-y-4 text-sm text-ink-muted leading-relaxed">
+        <div>
+          <h4 class="font-mono text-[11px] uppercase tracking-widest text-ink mb-1">Problem</h4>
+          <p id="pm-problem"></p>
+        </div>
+        <div>
+          <h4 class="font-mono text-[11px] uppercase tracking-widest text-ink mb-1">Architecture &amp; Implementation</h4>
+          <p id="pm-architecture"></p>
+        </div>
+        <div class="rounded-2xl bg-white/65 border border-ink/[0.08] p-4">
+          <h4 class="font-mono text-[11px] uppercase tracking-widest text-[#8C6D5B] mb-1">Engineering Trade-offs</h4>
+          <p id="pm-tradeoffs" class="text-ink-muted"></p>
+        </div>
+        <div>
+          <h4 class="font-mono text-[11px] uppercase tracking-widest text-ink mb-2">Tech Stack</h4>
+          <div id="pm-tags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div id="pm-actions" class="mt-6 pt-5 border-t border-ink/10 flex flex-wrap items-center gap-3"></div>
+    </div>
+  </div>
+
+  <!-- 1B. Blog Article Reader Modal -->
+  <div id="article-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/35 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="am-title">
+    <div class="modal-panel glass-surface bg-[#F6F5F3]/95 rounded-3xl max-w-3xl w-full max-h-[88vh] overflow-y-auto thin-scroll p-6 sm:p-9 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-muted mb-2">
+            <span id="am-tag" class="px-2.5 py-0.5 rounded-full bg-ink text-white"></span>
+            <span id="am-date"></span>
+            <span>·</span>
+            <span id="am-readtime"></span>
+          </div>
+          <h3 id="am-title" class="font-display font-semibold text-2xl sm:text-3xl text-ink leading-tight"></h3>
+        </div>
+        <button type="button" data-close-modal="article-modal" class="w-9 h-9 rounded-full bg-ink/5 hover:bg-ink/10 flex items-center justify-center text-ink transition shrink-0 cursor-pointer" aria-label="Close article">✕</button>
+      </div>
+      <div id="am-body" class="space-y-4 text-[14.5px] sm:text-[15px] text-ink-muted leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- 2. Structured Printable CV Modal -->
+  <div id="cv-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/35 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Curriculum Vitae">
+    <div class="modal-panel glass-surface bg-white/95 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto thin-scroll p-6 sm:p-9 shadow-2xl">
+      <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-ink/10 no-print">
+        <span class="font-mono text-xs uppercase tracking-widest text-ink-muted">Structured Curriculum Vitae</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="obsidian-btn track-glow px-4 py-2 text-xs font-medium cursor-pointer">
+            <span>Print / Save as PDF</span>
+          </button>
+          <button type="button" data-close-modal="cv-modal" class="w-9 h-9 rounded-full bg-ink/5 hover:bg-ink/10 flex items-center justify-center text-ink cursor-pointer" aria-label="Close CV">✕</button>
+        </div>
+      </div>
+
+      <div id="cv-printable-area" class="space-y-5 text-ink text-sm leading-relaxed">
+        <div class="border-b border-ink/15 pb-4">
+          <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight">Mitra Safarinejadian</h2>
+          <p class="font-mono text-xs uppercase tracking-wider text-ink-muted mt-1">AI Engineer | LLM Systems &amp; Computer Vision</p>
+          <p class="text-xs text-ink-muted mt-2">
+            Shiraz, Iran · +98 917 752 9281 · mitrasafarinejad@gmail.com · linkedin.com/in/mitra-safarinejadian · github.com/MitraSafarinejad
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-ink mb-1.5">Profile</h3>
+          <p class="text-ink-muted text-[13.5px]">
+            AI Engineer with 6+ years of experience across applied AI, machine learning, and computer vision. Experienced in developing LLM-powered applications, retrieval-augmented generation (RAG) systems, and agentic workflows, alongside image-processing and computer-vision solutions. Skilled in Python-based AI development, integrating open-source models, designing tool-using agents, and evaluating AI systems for practical use cases.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-ink mb-2">Work Experience</h3>
+          <div id="cv-experience-list" class="space-y-3.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-ink/10">
+          <div>
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-ink mb-1.5">Education</h3>
+            <p class="text-xs"><strong class="text-ink">M.Sc. in Artificial Intelligence</strong> — Khatam University (2017–2019, GPA 3.68/4.0). Thesis: Person Re-identification in Surveillance Cameras Using Computer Vision.</p>
+            <p class="text-xs mt-2"><strong class="text-ink">B.Sc. in Software Engineering</strong> — Fasa University (2012–2016, GPA 3.44/4.0). Thesis: Programming and Simulation of a Fermentor Device for Optimizing Microbial Growth Conditions.</p>
+          </div>
+          <div>
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-ink mb-1.5">Technical Skills</h3>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              Python, FastAPI &amp; REST APIs, Large Language Models (LLMs), Prompt Engineering, RAG &amp; Vector Search, AI Agents &amp; Agentic Workflows, ReAct &amp; Tool Calling, Qdrant, MongoDB, DeepEval, pytest, PyTorch, TensorFlow, YOLO, scikit-learn, Computer Vision (Classification, Detection, Segmentation), Docker &amp; Docker Compose, TensorRT, Git.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Interactive Command Palette (⌘K / Ctrl+K) -->
+  <div id="cmd-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/30 backdrop-blur-md flex items-start justify-center pt-[13vh] px-4" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="modal-panel glass-surface bg-[#F5F4F2]/95 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-ink/15">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-ink/10">
+        <svg class="w-4 h-4 text-ink-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z" />
+        </svg>
+        <input
+          id="cmd-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Jump to tabs, companies, projects, CV, or copy email..."
+          class="w-full bg-transparent text-sm text-ink placeholder:text-ink-soft focus:outline-none"
+        />
+        <kbd class="px-2 py-0.5 rounded bg-ink/5 font-mono text-[10px] text-ink-muted">ESC</kbd>
+      </div>
+      <div id="cmd-results" class="max-h-72 overflow-y-auto thin-scroll p-2 space-y-0.5"></div>
+      <div class="px-4 py-2 border-t border-ink/[0.08] bg-white/45 flex items-center justify-between text-[11px] font-mono text-ink-soft">
+        <span>↑↓ Navigate · ↵ Select</span>
+        <span>MITRA.S OS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Never alert()) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-5 py-2.5 rounded-full bg-[#141315] text-[#F8F8F9] text-xs font-mono shadow-xl flex items-center gap-2 border border-white/15">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#67E8F9]"></span>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Portfolio content is maintained in data/portfolio.json via Pages CMS. -->
+  <script>
+    (async function loadPortfolioData() {
+      try {
+        const response = await fetch('./data/portfolio.json');
+        if (!response.ok) throw new Error(`Could not load portfolio data (${response.status})`);
+        window.PORTFOLIO_DATA = await response.json();
+        const app = document.createElement('script');
+        app.src = './js/app.js';
+        document.body.appendChild(app);
+      } catch (error) {
+        console.error(error);
+        const notice = document.createElement('p');
+        notice.textContent = 'The portfolio content could not be loaded. Please refresh the page or contact the site owner.';
+        notice.style.cssText = 'margin:2rem;padding:1rem;text-align:center;color:#7f1d1d;background:#fee2e2;border-radius:1rem;';
+        document.body.appendChild(notice);
+      }
+    })();
+  </script>
+
+</body>
+</html>

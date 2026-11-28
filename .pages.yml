@@ -1,0 +1,123 @@
+media: media
+content:
+  - name: portfolio
+    label: Portfolio Content
+    type: file
+    path: data/portfolio.json
+    format: json
+    fields:
+      - name: profile
+        label: Profile
+        type: object
+        fields:
+          - { name: name, label: Full name, type: string, required: true }
+          - { name: title, label: Professional title, type: string }
+          - { name: location, label: Location, type: string }
+          - { name: email, label: Email, type: string }
+          - { name: phone, label: Phone, type: string }
+          - { name: github, label: GitHub URL, type: string }
+          - { name: linkedin, label: LinkedIn URL, type: string }
+          - name: bio
+            label: Biography paragraphs
+            type: text
+            list: true
+      - name: suggestedPrompts
+        label: Chatbot suggested prompts
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label}"
+        fields:
+          - { name: label, type: string }
+          - { name: query, type: text }
+      - name: education
+        label: Education
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{degree} — {school}"
+        fields:
+          - { name: degree, type: string }
+          - { name: school, type: string }
+          - { name: years, type: string }
+          - { name: gpa, type: string }
+          - { name: thesis, type: text }
+      - name: skills
+        label: Skills
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{domain}"
+        fields:
+          - { name: domain, type: string }
+          - { name: code, type: string }
+          - { name: icon, type: string }
+          - { name: items, type: string, list: true }
+      - name: courses
+        label: Courses
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: title, type: string }
+          - { name: provider, type: string }
+      - name: experience
+        label: Work Experience
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{company} — {role}"
+        fields:
+          - { name: id, type: string }
+          - { name: company, type: string, required: true }
+          - { name: role, type: string }
+          - { name: location, type: string }
+          - { name: period, type: string }
+          - { name: badge, type: string }
+          - { name: visualType, type: string }
+          - { name: summary, type: text }
+          - { name: achievements, type: text, list: true }
+          - { name: techStack, type: string, list: true }
+      - name: projects
+        label: Projects
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: id, type: string, required: true }
+          - { name: title, type: string, required: true }
+          - { name: category, type: string }
+          - { name: status, type: string }
+          - { name: visualType, type: string }
+          - { name: summary, type: text }
+          - { name: problem, type: text }
+          - { name: architecture, type: text }
+          - { name: tradeoffs, type: text }
+          - { name: tags, type: string, list: true }
+          - { name: githubUrl, type: string }
+          - { name: demoUrl, type: string }
+          - { name: mediaUrl, type: image }
+      - name: blog
+        label: Blog Articles
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: id, type: string, required: true }
+          - { name: title, type: string, required: true }
+          - { name: tag, type: string }
+          - { name: date, type: string }
+          - { name: readTime, type: string }
+          - { name: excerpt, type: text }
+          - { name: paragraphs, type: text, list: true }
+          - { name: code, type: code }

@@ -1,0 +1,326 @@
+{
+  "profile": {
+    "name": "Mitra Safarinejadian",
+    "title": "AI Engineer | LLM Systems & Computer Vision",
+    "location": "Shiraz, Iran",
+    "email": "mitrasafarinejad@gmail.com",
+    "phone": "+98 917 752 9281",
+    "github": "https://github.com/MitraSafarinejad",
+    "linkedin": "https://linkedin.com/in/mitra-safarinejadian",
+    "bio": [
+      "AI Engineer with 6+ years of hands-on experience bridging applied Computer Vision research—starting from my M.Sc. thesis on surveillance Person Re-Identification—into production-grade LLM, RAG, and Agentic workflows.",
+      "I specialize in shipping reliable, testable AI systems rather than fragile prototypes: combining FastAPI backends, Qdrant vector search, ReAct tool-using agents, and automated DeepEval & pytest evaluation suites."
+    ]
+  },
+  "suggestedPrompts": [
+    {
+      "label": "Experience",
+      "query": "Tell me about Mitra's work experience at Raadco, Houshyar24, AIEX, and Shine Tech."
+    },
+    {
+      "label": "About me",
+      "query": "Tell me about Mitra's background, 6+ years in AI, and her M.Sc. thesis."
+    },
+    {
+      "label": "Skills",
+      "query": "What is Mitra's tech stack across LLMs, Agents, RAG, Qdrant, DeepEval, FastAPI, and Computer Vision?"
+    },
+    {
+      "label": "Contact",
+      "query": "How can I contact Mitra Safarinejadian?"
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.Sc. in Artificial Intelligence",
+      "school": "Khatam University, Tehran",
+      "years": "2017 – 2019",
+      "gpa": "GPA 3.68 / 4.0 (18.40 / 20)",
+      "thesis": "Person Re-identification in Surveillance Cameras Using Computer Vision"
+    },
+    {
+      "degree": "B.Sc. in Software Engineering",
+      "school": "Fasa University, Fars",
+      "years": "2012 – 2016",
+      "gpa": "GPA 3.44 / 4.0 (16.20 / 20)",
+      "thesis": "Simulation of a Fermentor Device for Optimizing Microbial Growth"
+    }
+  ],
+  "skills": [
+    {
+      "domain": "LLM & Agentic Systems",
+      "code": "01",
+      "icon": "spark",
+      "items": [
+        "LLMs",
+        "AI Agents",
+        "ReAct & Tool Calling",
+        "Prompt Engineering",
+        "RAG & Vector Search"
+      ]
+    },
+    {
+      "domain": "Backend & Data",
+      "code": "02",
+      "icon": "db",
+      "items": [
+        "Python",
+        "FastAPI & REST APIs",
+        "Qdrant Vector DB",
+        "MongoDB",
+        "Git"
+      ]
+    },
+    {
+      "domain": "Evaluation & MLOps",
+      "code": "03",
+      "icon": "check",
+      "items": [
+        "DeepEval",
+        "pytest",
+        "Docker & Docker Compose",
+        "TensorRT",
+        "MLOps"
+      ]
+    },
+    {
+      "domain": "Computer Vision & DL",
+      "code": "04",
+      "icon": "eye",
+      "items": [
+        "PyTorch",
+        "TensorFlow",
+        "YOLO",
+        "Classification / Detection / Segmentation",
+        "scikit-learn"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "title": "Developing AI Systems with OpenAI API",
+      "provider": "DataCamp"
+    },
+    {
+      "title": "Deep Learning with PyTorch",
+      "provider": "DataCamp"
+    },
+    {
+      "title": "MLOps Concepts",
+      "provider": "DataCamp"
+    },
+    {
+      "title": "TensorFlow Optimization with TensorRT",
+      "provider": "Coursera"
+    }
+  ],
+  "experience": [
+    {
+      "id": "raadco",
+      "company": "Raadco",
+      "role": "AI Engineer | LLM & Agentic Systems",
+      "location": "Shiraz",
+      "period": "2026 – Present",
+      "badge": "NDA-Safe Architecture Case Study",
+      "visualType": "raadco",
+      "summary": "Architecting an LLM-powered conversational analytics platform that connects enterprise datasets with tool-using ReAct agents, Qdrant RAG, and automated DeepEval verification.",
+      "achievements": [
+        "Develop an LLM-powered analytics platform enabling users to connect or upload data, supply business context, and explore insights via natural-language questions, tables, and charts.",
+        "Design, implement, and evaluate specialized tool-using agents, self-correction workflows, Google SDK-based approaches, and ReAct agents.",
+        "Build domain agents for analytical, behavioral, and predictive analysis backed by Python analytical tools and algorithms.",
+        "Engineer backend AI services with Python & FastAPI; implement RAG using Qdrant for vector search and MongoDB for data storage.",
+        "Build test datasets and evaluation suites with DeepEval and pytest to systematically improve reliability; containerize workflows with Docker Compose."
+      ],
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "ReAct Agents",
+        "Qdrant RAG",
+        "MongoDB",
+        "DeepEval",
+        "pytest",
+        "Docker"
+      ]
+    },
+    {
+      "id": "houshyar24",
+      "company": "Houshyar24",
+      "role": "AI Developer | Prompt Engineer",
+      "location": "Canada / Tehran",
+      "period": "2023 – 2026",
+      "badge": "NDA-Safe Case Study",
+      "visualType": "houshyar24",
+      "summary": "Designed domain-aligned prompt engineering strategies, custom LLM automation pipelines, and systematic validation workflows for production AI products.",
+      "achievements": [
+        "Designed and optimized prompt engineering strategies to align AI system responses with strict project objectives and user requirements.",
+        "Maintained and continuously elevated existing AI systems through performance optimization, model updates, and feature enhancements.",
+        "Conducted systematic testing, validation, and debugging to diagnose edge cases and uphold production reliability.",
+        "Architected custom LLM pipelines and end-to-end automation workflows tailored to diverse stakeholder needs."
+      ],
+      "techStack": [
+        "LLMs",
+        "Prompt Engineering",
+        "Custom Pipelines",
+        "Python",
+        "Validation & QA",
+        "Automation"
+      ]
+    },
+    {
+      "id": "aiex",
+      "company": "AIEX",
+      "role": "Computer Vision Engineer",
+      "location": "Canada / Tehran",
+      "period": "2021 – 2023",
+      "badge": "NDA-Safe Case Study",
+      "visualType": "aiex",
+      "summary": "Researched, trained, and deployed state-of-the-art computer vision models powering a multi-task image-processing platform.",
+      "achievements": [
+        "Researched and implemented state-of-the-art computer vision architectures for image classification, object detection, and image segmentation.",
+        "Developed and customized deep learning vision models using PyTorch and TensorFlow tuned to project accuracy and latency requirements.",
+        "Contributed directly to the design and engineering of a modular image-processing platform.",
+        "Performed systematic testing, validation, and debugging to evaluate model robustness across real-world visual edge cases."
+      ],
+      "techStack": [
+        "PyTorch",
+        "TensorFlow",
+        "YOLO",
+        "Object Detection",
+        "Image Segmentation",
+        "Computer Vision"
+      ]
+    },
+    {
+      "id": "shinetech",
+      "company": "Shine Tech",
+      "role": "Machine Learning Research Engineer",
+      "location": "Netherlands / Tehran",
+      "period": "2020 – 2021",
+      "badge": "Research Case Study",
+      "visualType": "shinetech",
+      "summary": "Translated academic research in image processing and reinforcement learning into optimized, scalable applied machine learning prototypes.",
+      "achievements": [
+        "Conducted applied AI research focused on image processing and reinforcement learning methodologies.",
+        "Reviewed and analyzed academic papers and emerging methods to identify practical engineering applications.",
+        "Implemented novel algorithms from research literature in experimental and applied projects.",
+        "Improved existing models and algorithms to increase computational efficiency, accuracy, and scalability."
+      ],
+      "techStack": [
+        "Image Processing",
+        "Reinforcement Learning",
+        "Python",
+        "PyTorch",
+        "scikit-learn",
+        "Research"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "documind-rag-gemini",
+      "title": "DocuMind — Production RAG with Gemini",
+      "category": "LLM & Agents",
+      "status": "Live on GitHub",
+      "visualType": "rag",
+      "summary": "End-to-end Retrieval-Augmented Generation assistant built with Gemini API and vector search for accurate, citation-grounded document Q&A.",
+      "problem": "Unstructured technical documents are slow to search manually, while raw LLM prompting without grounded retrieval leads to factual hallucinations.",
+      "architecture": "Document ingestion and chunking pipeline paired with dense vector embeddings, semantic retrieval, Gemini API synthesis, and an interactive Streamlit interface.",
+      "tradeoffs": "Optimized chunk overlap and lightweight Gemini Flash inference to keep query latency low and cost predictable while preserving citation grounding.",
+      "tags": [
+        "Gemini API",
+        "RAG",
+        "Python",
+        "Streamlit",
+        "Vector Search"
+      ],
+      "githubUrl": "https://github.com/MitraSafarinejad/documind-rag-gemini",
+      "demoUrl": "",
+      "mediaUrl": ""
+    },
+    {
+      "id": "agentic-data-analyst",
+      "title": "Agentic Data Analyst + DeepEval Suite",
+      "category": "LLM & Agents",
+      "status": "In Progress",
+      "visualType": "agentic",
+      "summary": "Open-source reference implementation of a ReAct data-analysis agent with self-correction loops, FastAPI, Qdrant, and automated DeepEval & pytest regressions.",
+      "problem": "Data-analysis agents often fail silently on schema mismatches or produce ungrounded numerical summaries when not paired with deterministic execution and automated evals.",
+      "architecture": "FastAPI service orchestrating a bounded ReAct tool-calling agent over CSV/SQL datasets with Qdrant context retrieval and a pytest + DeepEval CI harness.",
+      "tradeoffs": "Enforces strict step limits and Pydantic tool schemas over open-ended autonomous loops to prevent runaway token costs and guarantee recoverable errors.",
+      "tags": [
+        "ReAct Agent",
+        "FastAPI",
+        "Qdrant",
+        "DeepEval",
+        "pytest"
+      ],
+      "githubUrl": "",
+      "demoUrl": "",
+      "mediaUrl": ""
+    },
+    {
+      "id": "yolo-tensorrt-benchmark",
+      "title": "YOLO + TensorRT Vision Benchmark",
+      "category": "Computer Vision",
+      "status": "In Progress",
+      "visualType": "vision",
+      "summary": "End-to-end object detection & tracking benchmark comparing native PyTorch YOLO inference against ONNX and FP16 TensorRT acceleration.",
+      "problem": "Real-time surveillance and industrial vision pipelines frequently bottleneck on GPU latency when deploying unoptimized PyTorch checkpoints.",
+      "architecture": "Reproducible PyTorch-to-ONNX export pipeline compiled to FP16 TensorRT engines with side-by-side FPS, latency percentile, and mAP evaluation scripts.",
+      "tradeoffs": "Trades minor FP16 quantization calibration effort for substantial throughput gains and lower GPU memory footprint on edge/production hardware.",
+      "tags": [
+        "PyTorch",
+        "YOLO",
+        "ONNX",
+        "TensorRT"
+      ],
+      "githubUrl": "",
+      "demoUrl": "",
+      "mediaUrl": ""
+    }
+  ],
+  "blog": [
+    {
+      "id": "eval-react-deepeval",
+      "title": "Evaluating ReAct & Tool-Using Agents with DeepEval and pytest",
+      "tag": "#AgenticAI",
+      "date": "Oct 2026",
+      "readTime": "6 min read",
+      "excerpt": "How to replace fragile prompt vibe-checks with deterministic tool-correctness, faithfulness, and self-correction regression suites in CI/CD.",
+      "paragraphs": [
+        "Shipping a demo ReAct agent takes an afternoon; trusting it on live analytical databases takes disciplined evaluation. When agents invoke Python calculation tools or query user-uploaded tables, traditional string-matching tests break immediately because valid reasoning paths vary in wording while still demanding strict numerical and tool-selection precision.",
+        "In production LLM analytics workflows, I split agent evaluation into three deterministic layers: Tool Call Accuracy (did the agent pick the right analytical function and schema?), Faithfulness & Hallucination checks (are numbers in the final narrative strictly grounded in tool outputs?), and Self-Correction Recovery (does the agent recover gracefully when a tool raises a validation error?).",
+        "Integrating DeepEval metrics directly inside pytest lets every prompt edit, model swap, or SDK upgrade run inside CI/CD just like unit tests. Over time, real edge cases become curated regression test cases—turning subjective checks into repeatable engineering benchmarks."
+      ],
+      "code": "import pytest\nfrom deepeval import assert_test\nfrom deepeval.metrics import FaithfulnessMetric, ToolCorrectnessMetric\nfrom deepeval.test_case import LLMTestCase, ToolCall\n\ndef test_analytics_agent_grounding(analytics_agent):\n    query = \"Compare Q3 churn rate by enterprise segment\"\n    result = analytics_agent.run(query)\n\n    test_case = LLMTestCase(\n        input=query,\n        actual_output=result.answer,\n        retrieval_context=result.tool_outputs,\n        tools_called=[ToolCall(name=t) for t in result.invoked_tools],\n        expected_tools=[ToolCall(name=\"compute_segment_churn\")],\n    )\n    assert_test(test_case, [\n        ToolCorrectnessMetric(threshold=1.0),\n        FaithfulnessMetric(threshold=0.85),\n    ])"
+    },
+    {
+      "id": "production-rag-qdrant",
+      "title": "Designing Production RAG Pipelines with Qdrant, MongoDB & FastAPI",
+      "tag": "#RAG",
+      "date": "Aug 2026",
+      "readTime": "8 min read",
+      "excerpt": "Separating semantic vector search from business metadata using workspace-scoped Qdrant payload filters and reproducible Docker Compose stacks.",
+      "paragraphs": [
+        "Most RAG prototypes fail in production not because of the underlying LLM, but because retrieval metadata and document lifecycle management are treated as afterthoughts. Pairing Qdrant for high-speed filtered vector search with MongoDB for rich business context, schema metadata, and audit trails creates a clean separation of concerns.",
+        "A key pattern is tenant- and context-scoped payload filtering inside Qdrant before similarity ranking. Rather than searching a noisy global index, FastAPI endpoints enforce workspace filters and hybrid dense+metadata queries so retrieved chunks always match the user’s active dataset and permission boundaries.",
+        "Wrapping the entire stack in Docker Compose with reproducible seed fixtures enables local testing of chunking strategies, embedding dimensions, and reranker thresholds before deploying changes."
+      ],
+      "code": "from fastapi import APIRouter\nfrom qdrant_client import QdrantClient, models\n\nrouter = APIRouter(prefix=\"/rag\")\nqdrant = QdrantClient(url=\"http://qdrant:6333\")\n\n@router.post(\"/retrieve\")\nasync def retrieve_business_context(workspace_id: str, embedding: list[float]):\n    hits = qdrant.search(\n        collection_name=\"business_context\",\n        query_vector=embedding,\n        query_filter=models.Filter(\n            must=[models.FieldCondition(\n                key=\"workspace_id\",\n                match=models.MatchValue(value=workspace_id),\n            )]\n        ),\n        limit=6,\n    )\n    return [{\"score\": h.score, \"payload\": h.payload} for h in hits]"
+    },
+    {
+      "id": "reid-to-tensorrt",
+      "title": "From Surveillance Re-ID to Modern Vision Pipelines with PyTorch & TensorRT",
+      "tag": "#ComputerVision",
+      "date": "May 2026",
+      "readTime": "7 min read",
+      "excerpt": "Lessons from multi-camera Person Re-Identification and exporting PyTorch/YOLO backbones to ONNX & FP16 TensorRT engines for real-time inference.",
+      "paragraphs": [
+        "Working on Person Re-Identification in multi-camera surveillance teaches a timeless lesson about computer vision: real-world deployment environments punish brittle assumptions. Motion blur, low-angle lighting, and partial occlusions expose the gap between clean benchmark leaderboards and field accuracy.",
+        "When transitioning multi-task detection (YOLO), classification, and segmentation models from PyTorch training loops to production image-processing platforms, inference optimization becomes just as critical as backbone selection. Exporting stable ONNX graphs and compiling FP16 TensorRT engines frequently unlocks 2x–4x latency reductions without degrading mAP.",
+        "Today, combining fast specialized vision models with vision-language or agentic reasoning layers creates hybrid systems where deterministic detectors handle pixel precision while LLMs handle higher-level summarization and decision support."
+      ],
+      "code": "import torch\n\n# Export trained PyTorch vision model to ONNX for TensorRT optimization\ndummy_input = torch.randn(1, 3, 256, 128, device=\"cuda\")\ntorch.onnx.export(\n    reid_backbone.eval(),\n    dummy_input,\n    \"person_reid_fp16.onnx\",\n    opset_version=17,\n    input_names=[\"image\"],\n    output_names=[\"embedding\"],\n    dynamic_axes={\"image\": {0: \"batch\"}, \"embedding\": {0: \"batch\"}},\n)"
+    }
+  ]
+}
