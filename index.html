@@ -914,7 +914,6 @@
               <div class="flex items-center gap-3 text-[11.5px] font-mono text-ink-muted pr-1">
                 <span>Shiraz, Iran</span>
                 <span class="text-ink/25">·</span>
-                <a href="tel:+989177529281" class="hover:text-ink transition">+98 917 752 9281</a>
               </div>
             </div>
           </div>
@@ -1010,7 +1009,7 @@
         <!-- Compact Header + Category Filter Pills -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 flex-none">
           <div>
-            <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C6D5B] mb-1">Open-Source &amp; Roadmap</p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C6D5B] mb-1">Open-Source Showcase</p>
             <h2 class="font-display font-semibold text-2xl sm:text-3xl tracking-tight text-ink">
               Personal Projects
             </h2>
@@ -1021,8 +1020,8 @@
           </div>
         </div>
 
-        <!-- 3-Column Frosted Glass Project Cards Grid -->
-        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 flex-1 min-h-0 items-stretch lg:max-h-[540px]">
+        <!-- Responsive Frosted Glass Project Cards Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 flex-1 min-h-0 overflow-y-auto thin-scroll p-1 pr-2 items-stretch content-start">
           <!-- Cards populated from PORTFOLIO_DATA.projects -->
         </div>
 
@@ -1144,7 +1143,6 @@
                   </svg>
                   Shiraz, Iran (Remote-ready)
                 </span>
-                <a href="tel:+989177529281" class="hover:text-ink transition">+98 917 752 9281</a>
               </div>
             </div>
           </div>
@@ -1293,7 +1291,7 @@
           <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight">Mitra Safarinejadian</h2>
           <p class="font-mono text-xs uppercase tracking-wider text-ink-muted mt-1">AI Engineer | LLM Systems &amp; Computer Vision</p>
           <p class="text-xs text-ink-muted mt-2">
-            Shiraz, Iran · +98 917 752 9281 · mitrasafarinejad@gmail.com · linkedin.com/in/mitra-safarinejadian · github.com/MitraSafarinejad
+            Shiraz, Iran · mitrasafarinejad@gmail.com · linkedin.com/in/mitra-safarinejadian · github.com/MitraSafarinejad
           </p>
         </div>
 
@@ -1385,7 +1383,6 @@
           title: 'AI Engineer | LLM Systems & Computer Vision',
           location: 'Shiraz, Iran',
           email: 'mitrasafarinejad@gmail.com',
-          phone: '+98 917 752 9281',
           github: 'https://github.com/MitraSafarinejad',
           linkedin: 'https://linkedin.com/in/mitra-safarinejadian',
           bio: [
@@ -1458,10 +1455,10 @@
         ],
 
         courses: [
-          { title: 'Developing AI Systems with OpenAI API', provider: 'DataCamp' },
+          { title: 'Developing AI Systems with the OpenAI API', provider: 'DataCamp' },
           { title: 'Deep Learning with PyTorch', provider: 'DataCamp' },
           { title: 'MLOps Concepts', provider: 'DataCamp' },
-          { title: 'TensorFlow Optimization with TensorRT', provider: 'Coursera' },
+          { title: 'Optimize TensorFlow Models for Deployment with TensorRT', provider: 'Coursera' },
         ],
 
         experience: [
@@ -1474,15 +1471,16 @@
             badge: 'NDA-Safe Architecture Case Study',
             visualType: 'raadco',
             summary:
-              'Architecting an LLM-powered conversational analytics platform that connects enterprise datasets with tool-using ReAct agents, Qdrant RAG, and automated DeepEval verification.',
+              'Developing an LLM-powered analytics platform connecting enterprise data and business context with specialized ReAct/tool-using agents, Qdrant RAG, MongoDB, and automated DeepEval & pytest evaluation suites.',
             achievements: [
-              'Develop an LLM-powered analytics platform enabling users to connect or upload data, supply business context, and explore insights via natural-language questions, tables, and charts.',
-              'Design, implement, and evaluate specialized tool-using agents, self-correction workflows, Google SDK-based approaches, and ReAct agents.',
-              'Build domain agents for analytical, behavioral, and predictive analysis backed by Python analytical tools and algorithms.',
-              'Engineer backend AI services with Python & FastAPI; implement RAG using Qdrant for vector search and MongoDB for data storage.',
-              'Build test datasets and evaluation suites with DeepEval and pytest to systematically improve reliability; containerize workflows with Docker Compose.',
+              'Develop an LLM-powered analytics platform that enables users to connect or upload data, provide business context, and explore information through natural-language questions, answers, tables, and charts.',
+              'Design, implement, and evaluate agent architectures, including specialized tool-using agents, self-correction workflows, Google SDK-based approaches, and ReAct agents.',
+              'Build agents for analytics, behavioral analysis, and predictive analysis, supported by Python-based analytical tools and algorithms.',
+              'Develop backend services and AI workflows with Python and FastAPI; implement RAG using Qdrant for vector search and MongoDB for data storage.',
+              'Create test datasets and evaluation questions; assess agent responses with DeepEval and pytest to improve reliability.',
+              'Use Docker and Docker Compose in development and testing workflows.',
             ],
-            techStack: ['Python', 'FastAPI', 'ReAct Agents', 'Qdrant RAG', 'MongoDB', 'DeepEval', 'pytest', 'Docker'],
+            techStack: ['Python', 'FastAPI', 'Google SDK', 'ReAct Agents', 'Qdrant RAG', 'MongoDB', 'DeepEval', 'pytest', 'Docker Compose'],
           },
           {
             id: 'houshyar24',
@@ -1493,14 +1491,15 @@
             badge: 'NDA-Safe Case Study',
             visualType: 'houshyar24',
             summary:
-              'Designed domain-aligned prompt engineering strategies, custom LLM automation pipelines, and systematic validation workflows for production AI products.',
+              'Designed domain-aligned prompt engineering strategies, custom LLM automation pipelines, systematic testing & debugging workflows, and advanced technical consultation for production AI systems.',
             achievements: [
-              'Designed and optimized prompt engineering strategies to align AI system responses with strict project objectives and user requirements.',
-              'Maintained and continuously elevated existing AI systems through performance optimization, model updates, and feature enhancements.',
-              'Conducted systematic testing, validation, and debugging to diagnose edge cases and uphold production reliability.',
-              'Architected custom LLM pipelines and end-to-end automation workflows tailored to diverse stakeholder needs.',
+              'Designed and optimized prompt engineering strategies to align AI system responses with project objectives and specific user requirements.',
+              'Maintained and continuously improved existing AI systems through performance optimization, system updates, and feature enhancements.',
+              'Provided technical consultation and advanced support to professional users and stakeholders.',
+              'Conducted systematic testing, validation, and debugging to identify issues and ensure system reliability and performance.',
+              'Designed and implemented AI workflows tailored to different user needs, including custom LLM pipelines and automation processes.',
             ],
-            techStack: ['LLMs', 'Prompt Engineering', 'Custom Pipelines', 'Python', 'Validation & QA', 'Automation'],
+            techStack: ['LLMs', 'Prompt Engineering', 'Custom Pipelines', 'Python', 'Validation & QA', 'Automation', 'Tech Consultation'],
           },
           {
             id: 'aiex',
@@ -1511,14 +1510,15 @@
             badge: 'NDA-Safe Case Study',
             visualType: 'aiex',
             summary:
-              'Researched, trained, and deployed state-of-the-art computer vision models powering a multi-task image-processing platform.',
+              'Researched, customized, and validated state-of-the-art PyTorch and TensorFlow vision models (classification, detection, segmentation) powering an image-processing platform.',
             achievements: [
-              'Researched and implemented state-of-the-art computer vision architectures for image classification, object detection, and image segmentation.',
-              'Developed and customized deep learning vision models using PyTorch and TensorFlow tuned to project accuracy and latency requirements.',
-              'Contributed directly to the design and engineering of a modular image-processing platform.',
-              'Performed systematic testing, validation, and debugging to evaluate model robustness across real-world visual edge cases.',
+              'Researched and implemented state-of-the-art computer vision methods for image classification, object detection, and image segmentation.',
+              'Developed and customized computer vision models using PyTorch and TensorFlow, adapting algorithms to meet specific project objectives and performance requirements.',
+              'Contributed to the design and development of an image-processing platform.',
+              'Performed systematic testing, validation, and debugging of models and algorithms to evaluate their accuracy and robustness.',
+              'Collaborated with employers and stakeholders to analyze project requirements and develop optimized AI solutions tailored to their needs.',
             ],
-            techStack: ['PyTorch', 'TensorFlow', 'YOLO', 'Object Detection', 'Image Segmentation', 'Computer Vision'],
+            techStack: ['PyTorch', 'TensorFlow', 'YOLO', 'Classification', 'Object Detection', 'Image Segmentation', 'Computer Vision'],
           },
           {
             id: 'shinetech',
@@ -1529,74 +1529,55 @@
             badge: 'Research Case Study',
             visualType: 'shinetech',
             summary:
-              'Translated academic research in image processing and reinforcement learning into optimized, scalable applied machine learning prototypes.',
+              'Conducted applied AI research in image processing and reinforcement learning—translating academic literature into experimental projects and optimizing model efficiency and scalability.',
             achievements: [
-              'Conducted applied AI research focused on image processing and reinforcement learning methodologies.',
-              'Reviewed and analyzed academic papers and emerging methods to identify practical engineering applications.',
-              'Implemented novel algorithms from research literature in experimental and applied projects.',
-              'Improved existing models and algorithms to increase computational efficiency, accuracy, and scalability.',
+              'Conducted research on recent advancements in artificial intelligence, with a focus on image processing and reinforcement learning.',
+              'Reviewed and analyzed academic research papers and emerging methodologies to identify innovative approaches and practical applications.',
+              'Implemented algorithms and techniques derived from research findings in experimental and applied projects.',
+              'Improved and optimized existing models and algorithms to enhance their performance, computational efficiency, and scalability.',
             ],
-            techStack: ['Image Processing', 'Reinforcement Learning', 'Python', 'PyTorch', 'scikit-learn', 'Research'],
+            techStack: ['Image Processing', 'Reinforcement Learning', 'Python', 'PyTorch', 'scikit-learn', 'Applied Research'],
           },
         ],
 
         projects: [
           {
             id: 'documind-rag-gemini',
-            title: 'DocuMind — Production RAG with Gemini',
+            title: 'DocuMind RAG — Private AI Knowledge Assistant',
             category: 'LLM & Agents',
             status: 'Live on GitHub',
             visualType: 'rag',
             summary:
-              'End-to-end Retrieval-Augmented Generation assistant built with Gemini API and vector search for accurate, citation-grounded document Q&A.',
+              'Private AI knowledge assistant powered by Google Gemini & local FAISS persistence—upload PDF, DOCX, MD, TXT, or CSV once and chat with verifiable inline citations.',
             problem:
-              'Unstructured technical documents are slow to search manually, while raw LLM prompting without grounded retrieval leads to factual hallucinations.',
+              'Querying multi-format documents often forces costly re-embedding across sessions, yields ungrounded LLM answers without verifiable evidence, and breaks under free-tier API rate limits or unstable connections.',
             architecture:
-              'Document ingestion and chunking pipeline paired with dense vector embeddings, semantic retrieval, Gemini API synthesis, and an interactive Streamlit interface.',
+              'Python & Streamlit multi-view workspace built with LangChain (LCEL), recursive chunking, batched Gemini embeddings (gemini-embedding-2), and a disk-persisted FAISS index. Combines Top-K similarity search and gemini-3.6-flash synthesis with inline [Source X] citations, match-score bars, a Source Evidence Inspector modal, multi-session chat with Markdown export, and automatic RTL/LTR bilingual (English/Persian) support.',
             tradeoffs:
-              'Optimized chunk overlap and lightweight Gemini Flash inference to keep query latency low and cost predictable while preserving citation grounding.',
-            tags: ['Gemini API', 'RAG', 'Python', 'Streamlit', 'Vector Search'],
+              'Persists FAISS locally on disk for zero re-embedding cost across restarts, and adds batched embeddings, 429 rate-limit backoff, disconnect retries, and quota-saving toggles (streaming & query rewriting) to prioritize free-tier stability and predictable latency.',
+            tags: ['Google Gemini', 'FAISS', 'LangChain', 'Streamlit', 'Python', 'RAG'],
             githubUrl: 'https://github.com/MitraSafarinejad/documind-rag-gemini',
             demoUrl: '',
             mediaUrl: '', // Add a GIF or screenshot URL later (e.g., "./assets/documind-demo.gif")
           },
           {
-            id: 'agentic-data-analyst',
-            title: 'Agentic Data Analyst + DeepEval Suite',
-            category: 'LLM & Agents',
-            status: 'In Progress',
-            visualType: 'agentic',
+            id: 'bubble-game',
+            title: 'Bubble Game — Interactive Arcade',
+            category: 'Web & Games',
+            status: 'Live on GitHub',
+            visualType: 'bubble',
             summary:
-              'Open-source reference implementation of a ReAct data-analysis agent with self-correction loops, FastAPI, Qdrant, and automated DeepEval & pytest regressions.',
+              'Fast, responsive bubble-popping game for mouse, touch, and keyboard featuring 3 pace modes, special power-up bubbles, combo scoring, and Web Audio feedback.',
             problem:
-              'Data-analysis agents often fail silently on schema mismatches or produce ungrounded numerical summaries when not paired with deterministic execution and automated evals.',
+              'Building a snappy, cross-device arcade experience that responds cleanly to mouse, touch, and full keyboard controls (keys 1–9) without relying on heavy game engines or external audio assets.',
             architecture:
-              'FastAPI service orchestrating a bounded ReAct tool-calling agent over CSV/SQL datasets with Qdrant context retrieval and a pytest + DeepEval CI harness.',
+              'Built with React, TypeScript, Vite, and Tailwind CSS. Supports three configurable modes (Calm 45s, Classic 60s, Rush 30s), special bubbles (Gold bonus, Time extender, Burst pop), combo multipliers, pause/resume state, keyboard shortcuts (1–9, P/Esc, M, Enter), Web Audio API sound feedback, and Local Storage personal best persistence.',
             tradeoffs:
-              'Enforces strict step limits and Pydantic tool schemas over open-ended autonomous loops to prevent runaway token costs and guarantee recoverable errors.',
-            tags: ['ReAct Agent', 'FastAPI', 'Qdrant', 'DeepEval', 'pytest'],
-            githubUrl: '',
+              'Uses lightweight React state, CSS wobble animations, and synthesized Web Audio API feedback instead of a heavy canvas/WebGL engine or external sound files—keeping the bundle minimal, zero-backend, and instantly responsive on desktop and mobile.',
+            tags: ['TypeScript', 'React', 'Vite', 'Tailwind CSS', 'Web Audio API'],
+            githubUrl: 'https://github.com/MitraSafarinejad/bubble_game',
             demoUrl: '',
-            mediaUrl: '',
-          },
-          {
-            id: 'yolo-tensorrt-benchmark',
-            title: 'YOLO + TensorRT Vision Benchmark',
-            category: 'Computer Vision',
-            status: 'In Progress',
-            visualType: 'vision',
-            summary:
-              'End-to-end object detection & tracking benchmark comparing native PyTorch YOLO inference against ONNX and FP16 TensorRT acceleration.',
-            problem:
-              'Real-time surveillance and industrial vision pipelines frequently bottleneck on GPU latency when deploying unoptimized PyTorch checkpoints.',
-            architecture:
-              'Reproducible PyTorch-to-ONNX export pipeline compiled to FP16 TensorRT engines with side-by-side FPS, latency percentile, and mAP evaluation scripts.',
-            tradeoffs:
-              'Trades minor FP16 quantization calibration effort for substantial throughput gains and lower GPU memory footprint on edge/production hardware.',
-            tags: ['PyTorch', 'YOLO', 'ONNX', 'TensorRT'],
-            githubUrl: '',
-            demoUrl: '',
-            mediaUrl: '',
+            mediaUrl: '', // Add a gameplay GIF or screenshot URL later (e.g., "./assets/bubble-game.gif")
           },
         ],
 
@@ -1763,66 +1744,333 @@ torch.onnx.export(
       function getDiagramSVG(type) {
         const diagrams = {
           raadco: `
-            <svg class="w-full h-28" viewBox="0 0 460 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M72 55 H132 M186 55 C208 55 208 26 232 26 H274 M186 55 H274 M186 55 C208 55 208 84 232 84 H274 M316 26 C340 26 340 55 362 55 H388 M316 55 H388 M316 84 C340 84 340 55 362 55" stroke="#141315" stroke-opacity="0.2" stroke-width="1.4"/>
-              <path d="M72 55 H132 M186 55 C208 55 208 26 232 26 H274 M316 26 C340 26 340 55 362 55 H388" stroke="#B49482" stroke-width="1.6" class="svg-flow-line"/>
-              <rect x="16" y="38" width="56" height="34" rx="9" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.28"/>
-              <text x="44" y="58" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.5">QUERY</text>
-              <rect x="132" y="38" width="54" height="34" rx="9" fill="#141315"/>
-              <text x="159" y="58" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="8.5">FastAPI</text>
-              <rect x="274" y="13" width="42" height="26" rx="7" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.28"/>
-              <text x="295" y="29" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8">ReAct</text>
-              <rect x="274" y="42" width="42" height="26" rx="7" fill="#141315"/>
-              <text x="295" y="58" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8">Qdrant</text>
-              <rect x="274" y="71" width="42" height="26" rx="7" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65"/>
-              <text x="295" y="87" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8">Tools</text>
-              <rect x="388" y="38" width="58" height="34" rx="9" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.32"/>
-              <text x="417" y="58" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.5">DeepEval</text>
+            <svg class="w-full h-auto" viewBox="0 0 540 182" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Lane Labels -->
+              <text x="16" y="13" fill="#8C6D5B" font-family="JetBrains Mono" font-size="7.2" font-weight="500" letter-spacing="0.08em">01–04 · DATA, RAG &amp; AGENT ORCHESTRATION</text>
+              <text x="90" y="110" fill="#8C6D5B" font-family="JetBrains Mono" font-size="7.2" font-weight="500" letter-spacing="0.08em">05–08 · DOMAIN TOOLS, INSIGHTS &amp; EVALS</text>
+
+              <!-- Static Base Connector Paths -->
+              <path d="M128 45 H146 M260 45 H278 M392 45 H410" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+              <path d="M468 70 V83 Q468 89 462 89 H78 Q72 89 72 95 V116" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+              <path d="M128 143 H146 M260 143 H278 M392 143 H410" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+
+              <!-- Animated Directional Flow Paths -->
+              <path d="M128 45 H146 M260 45 H278 M392 45 H410" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <path d="M468 70 V83 Q468 89 462 89 H78 Q72 89 72 95 V116" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <path d="M128 143 H146 M260 143 H278 M392 143 H410" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+
+              <!-- Inline Arrowheads -->
+              <path d="M142 41.5 L147.5 45 L142 48.5 Z" fill="#B49482"/>
+              <path d="M274 41.5 L279.5 45 L274 48.5 Z" fill="#B49482"/>
+              <path d="M406 41.5 L411.5 45 L406 48.5 Z" fill="#B49482"/>
+              <path d="M68.5 112 L72 117.5 L75.5 112 Z" fill="#B49482"/>
+              <path d="M142 139.5 L147.5 143 L142 146.5 Z" fill="#B49482"/>
+              <path d="M274 139.5 L279.5 143 L274 146.5 Z" fill="#B49482"/>
+              <path d="M406 139.5 L411.5 143 L406 146.5 Z" fill="#B49482"/>
+
+              <!-- Bridge Pill Badge -->
+              <rect x="184" y="81" width="172" height="16" rx="8" fill="#F8F6F3" stroke="#B49482" stroke-opacity="0.55" stroke-width="1"/>
+              <text x="270" y="91.5" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.7" font-weight="500">DISPATCH TO DOMAIN AGENTS</text>
+
+              <!-- 8 Workflow Step Nodes -->
+              <rect x="16" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="72" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">01</text>
+              <text x="72" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">DATA &amp; QUERY</text>
+              <text x="72" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Upload · Biz Context</text>
+              <rect x="148" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="204" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">02</text>
+              <text x="204" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">FASTAPI API</text>
+              <text x="204" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Python AI Backend</text>
+              <rect x="280" y="20" width="112" height="50" rx="11" fill="#141315"/>
+              <text x="336" y="33" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="6.8" font-weight="500">03</text>
+              <text x="336" y="46.5" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8.4" font-weight="600">QDRANT + MONGO</text>
+              <text x="336" y="59.5" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="7.0">Vector RAG · Store</text>
+              <rect x="412" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65" stroke-width="1.1"/>
+              <text x="468" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">04</text>
+              <text x="468" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">AGENT ENGINE</text>
+              <text x="468" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">ReAct · Google SDK</text>
+              <rect x="16" y="118" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="72" y="131" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">05</text>
+              <text x="72" y="144.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">DOMAIN AGENTS</text>
+              <text x="72" y="157.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Analytics · Predict</text>
+              <rect x="148" y="118" width="112" height="50" rx="11" fill="#141315"/>
+              <text x="204" y="131" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="6.8" font-weight="500">06</text>
+              <text x="204" y="144.5" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8.4" font-weight="600">SELF-CORRECT</text>
+              <text x="204" y="157.5" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="7.0">Python Tools · Retry</text>
+              <rect x="280" y="118" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65" stroke-width="1.1"/>
+              <text x="336" y="131" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">07</text>
+              <text x="336" y="144.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">INSIGHTS UI</text>
+              <text x="336" y="157.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Tables · Charts · NL</text>
+              <rect x="412" y="118" width="112" height="50" rx="11" fill="#FBF7F4" stroke="#B49482" stroke-opacity="0.85" stroke-width="1.2"/>
+              <text x="468" y="131" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">08</text>
+              <text x="468" y="144.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">EVAL &amp; DOCKER</text>
+              <text x="468" y="157.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">DeepEval · pytest</text>
             </svg>`,
           houshyar24: `
-            <svg class="w-full h-28" viewBox="0 0 460 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M110 55 H176 M284 55 H350" stroke="#141315" stroke-opacity="0.22" stroke-width="1.5"/>
-              <path d="M110 55 H176 M284 55 H350" stroke="#B49482" stroke-width="1.6" class="svg-flow-line"/>
-              <rect x="22" y="35" width="88" height="40" rx="10" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.25"/>
-              <text x="66" y="58" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.5">PROMPT REG</text>
-              <rect x="176" y="35" width="108" height="40" rx="10" fill="#141315"/>
-              <text x="230" y="58" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="8.5">LLM PIPELINE</text>
-              <rect x="350" y="35" width="88" height="40" rx="10" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.7"/>
-              <text x="394" y="58" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.5">VERIFIED QA</text>
+            <svg class="w-full h-auto" viewBox="0 0 540 182" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Lane Labels -->
+              <text x="16" y="13" fill="#8C6D5B" font-family="JetBrains Mono" font-size="7.2" font-weight="500" letter-spacing="0.08em">01–04 · OBJECTIVES, PROMPTS &amp; LLM WORKFLOWS</text>
+              <text x="90" y="110" fill="#8C6D5B" font-family="JetBrains Mono" font-size="7.2" font-weight="500" letter-spacing="0.08em">05–08 · QA, SYSTEM UPDATES &amp; CONSULTATION</text>
+
+              <!-- Static Base Connector Paths -->
+              <path d="M128 45 H146 M260 45 H278 M392 45 H410" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+              <path d="M468 70 V83 Q468 89 462 89 H78 Q72 89 72 95 V116" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+              <path d="M128 143 H146 M260 143 H278 M392 143 H410" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+
+              <!-- Animated Directional Flow Paths -->
+              <path d="M128 45 H146 M260 45 H278 M392 45 H410" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <path d="M468 70 V83 Q468 89 462 89 H78 Q72 89 72 95 V116" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <path d="M128 143 H146 M260 143 H278 M392 143 H410" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+
+              <!-- Inline Arrowheads -->
+              <path d="M142 41.5 L147.5 45 L142 48.5 Z" fill="#B49482"/>
+              <path d="M274 41.5 L279.5 45 L274 48.5 Z" fill="#B49482"/>
+              <path d="M406 41.5 L411.5 45 L406 48.5 Z" fill="#B49482"/>
+              <path d="M68.5 112 L72 117.5 L75.5 112 Z" fill="#B49482"/>
+              <path d="M142 139.5 L147.5 143 L142 146.5 Z" fill="#B49482"/>
+              <path d="M274 139.5 L279.5 143 L274 146.5 Z" fill="#B49482"/>
+              <path d="M406 139.5 L411.5 143 L406 146.5 Z" fill="#B49482"/>
+
+              <!-- Bridge Pill Badge -->
+              <rect x="196" y="81" width="148" height="16" rx="8" fill="#F8F6F3" stroke="#B49482" stroke-opacity="0.55" stroke-width="1"/>
+              <text x="270" y="91.5" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.7" font-weight="500">SYSTEMATIC VALIDATION</text>
+
+              <!-- 8 Workflow Step Nodes -->
+              <rect x="16" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="72" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">01</text>
+              <text x="72" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">USER GOALS</text>
+              <text x="72" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Project Objectives</text>
+              <rect x="148" y="20" width="112" height="50" rx="11" fill="#141315"/>
+              <text x="204" y="33" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="6.8" font-weight="500">02</text>
+              <text x="204" y="46.5" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8.4" font-weight="600">PROMPT DESIGN</text>
+              <text x="204" y="59.5" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="7.0">Align &amp; Optimize</text>
+              <rect x="280" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65" stroke-width="1.1"/>
+              <text x="336" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">03</text>
+              <text x="336" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">LLM PIPELINES</text>
+              <text x="336" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Custom AI Flows</text>
+              <rect x="412" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="468" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">04</text>
+              <text x="468" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">AUTOMATION</text>
+              <text x="468" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Tailored Execution</text>
+              <rect x="16" y="118" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="72" y="131" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">05</text>
+              <text x="72" y="144.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">TEST &amp; CHECK</text>
+              <text x="72" y="157.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Systematic QA</text>
+              <rect x="148" y="118" width="112" height="50" rx="11" fill="#141315"/>
+              <text x="204" y="131" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="6.8" font-weight="500">06</text>
+              <text x="204" y="144.5" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8.4" font-weight="600">DEBUG &amp; HARDEN</text>
+              <text x="204" y="157.5" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="7.0">Reliability Fix</text>
+              <rect x="280" y="118" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65" stroke-width="1.1"/>
+              <text x="336" y="131" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">07</text>
+              <text x="336" y="144.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">CONTINUOUS OPS</text>
+              <text x="336" y="157.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Perf · New Features</text>
+              <rect x="412" y="118" width="112" height="50" rx="11" fill="#FBF7F4" stroke="#B49482" stroke-opacity="0.85" stroke-width="1.2"/>
+              <text x="468" y="131" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">08</text>
+              <text x="468" y="144.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">CONSULTATION</text>
+              <text x="468" y="157.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Pro User Support</text>
             </svg>`,
           aiex: `
-            <svg class="w-full h-28" viewBox="0 0 460 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M104 55 H166 M286 55 H348" stroke="#141315" stroke-opacity="0.2" stroke-width="1.4"/>
-              <path d="M104 55 H166 M286 55 H348" stroke="#B49482" stroke-width="1.6" class="svg-flow-line"/>
-              <rect x="24" y="28" width="80" height="54" rx="10" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.25"/>
-              <rect x="40" y="40" width="24" height="24" rx="4" stroke="#B49482" stroke-width="1.2" stroke-dasharray="3 2"/>
-              <text x="64" y="75" text-anchor="middle" fill="#5A585D" font-family="JetBrains Mono" font-size="7.5">IMAGE IN</text>
-              <rect x="166" y="28" width="120" height="54" rx="10" fill="#141315"/>
-              <text x="226" y="51" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="8.5">YOLO · SEG</text>
-              <text x="226" y="66" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="7.5">PyTorch / TF</text>
-              <rect x="348" y="28" width="88" height="54" rx="10" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65"/>
-              <text x="392" y="58" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.5">CV PLATFORM</text>
+            <svg class="w-full h-auto" viewBox="0 0 540 182" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Lane Labels -->
+              <text x="16" y="13" fill="#8C6D5B" font-family="JetBrains Mono" font-size="7.2" font-weight="500" letter-spacing="0.08em">01–04 · SPECS, SOTA RESEARCH &amp; CV MODELS</text>
+              <text x="90" y="110" fill="#8C6D5B" font-family="JetBrains Mono" font-size="7.2" font-weight="500" letter-spacing="0.08em">05–08 · VALIDATION, PLATFORM &amp; DELIVERY</text>
+
+              <!-- Static Base Connector Paths -->
+              <path d="M128 45 H146 M260 45 H278 M392 45 H410" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+              <path d="M468 70 V83 Q468 89 462 89 H78 Q72 89 72 95 V116" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+              <path d="M128 143 H146 M260 143 H278 M392 143 H410" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+
+              <!-- Animated Directional Flow Paths -->
+              <path d="M128 45 H146 M260 45 H278 M392 45 H410" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <path d="M468 70 V83 Q468 89 462 89 H78 Q72 89 72 95 V116" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <path d="M128 143 H146 M260 143 H278 M392 143 H410" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+
+              <!-- Inline Arrowheads -->
+              <path d="M142 41.5 L147.5 45 L142 48.5 Z" fill="#B49482"/>
+              <path d="M274 41.5 L279.5 45 L274 48.5 Z" fill="#B49482"/>
+              <path d="M406 41.5 L411.5 45 L406 48.5 Z" fill="#B49482"/>
+              <path d="M68.5 112 L72 117.5 L75.5 112 Z" fill="#B49482"/>
+              <path d="M142 139.5 L147.5 143 L142 146.5 Z" fill="#B49482"/>
+              <path d="M274 139.5 L279.5 143 L274 146.5 Z" fill="#B49482"/>
+              <path d="M406 139.5 L411.5 143 L406 146.5 Z" fill="#B49482"/>
+
+              <!-- Bridge Pill Badge -->
+              <rect x="196" y="81" width="148" height="16" rx="8" fill="#F8F6F3" stroke="#B49482" stroke-opacity="0.55" stroke-width="1"/>
+              <text x="270" y="91.5" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.7" font-weight="500">ROBUSTNESS EVALUATION</text>
+
+              <!-- 8 Workflow Step Nodes -->
+              <rect x="16" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="72" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">01</text>
+              <text x="72" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">REQUIREMENTS</text>
+              <text x="72" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Stakeholder Specs</text>
+              <rect x="148" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="204" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">02</text>
+              <text x="204" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">SOTA RESEARCH</text>
+              <text x="204" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Modern CV Methods</text>
+              <rect x="280" y="20" width="112" height="50" rx="11" fill="#141315"/>
+              <text x="336" y="33" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="6.8" font-weight="500">03</text>
+              <text x="336" y="46.5" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8.4" font-weight="600">CUSTOM MODELS</text>
+              <text x="336" y="59.5" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="7.0">PyTorch · TensorFlow</text>
+              <rect x="412" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65" stroke-width="1.1"/>
+              <text x="468" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">04</text>
+              <text x="468" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">VISION TASKS</text>
+              <text x="468" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Cls · Det · Seg</text>
+              <rect x="16" y="118" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="72" y="131" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">05</text>
+              <text x="72" y="144.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">VALIDATION</text>
+              <text x="72" y="157.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Accuracy Metrics</text>
+              <rect x="148" y="118" width="112" height="50" rx="11" fill="#141315"/>
+              <text x="204" y="131" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="6.8" font-weight="500">06</text>
+              <text x="204" y="144.5" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8.4" font-weight="600">DEBUG &amp; AUDIT</text>
+              <text x="204" y="157.5" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="7.0">Edge Robustness</text>
+              <rect x="280" y="118" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65" stroke-width="1.1"/>
+              <text x="336" y="131" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">07</text>
+              <text x="336" y="144.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">CV PLATFORM</text>
+              <text x="336" y="157.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Image Pipeline UI</text>
+              <rect x="412" y="118" width="112" height="50" rx="11" fill="#FBF7F4" stroke="#B49482" stroke-opacity="0.85" stroke-width="1.2"/>
+              <text x="468" y="131" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">08</text>
+              <text x="468" y="144.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">AI SOLUTION</text>
+              <text x="468" y="157.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Tailored Delivery</text>
             </svg>`,
           shinetech: `
-            <svg class="w-full h-28" viewBox="0 0 460 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M112 55 H176 M284 55 H348" stroke="#141315" stroke-opacity="0.22" stroke-width="1.4"/>
-              <path d="M392 75 C392 98 230 98 230 75" stroke="#B49482" stroke-width="1.4" class="svg-flow-line"/>
-              <rect x="24" y="35" width="88" height="40" rx="10" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.25"/>
-              <text x="68" y="58" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.5">PAPERS</text>
-              <rect x="176" y="35" width="108" height="40" rx="10" fill="#141315"/>
-              <text x="230" y="58" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="8.5">RL &amp; VISION</text>
-              <rect x="348" y="35" width="88" height="40" rx="10" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65"/>
-              <text x="392" y="58" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.5">OPTIMIZED</text>
+            <svg class="w-full h-auto" viewBox="0 0 540 182" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Lane Labels -->
+              <text x="16" y="13" fill="#8C6D5B" font-family="JetBrains Mono" font-size="7.2" font-weight="500" letter-spacing="0.08em">01–04 · AI LITERATURE &amp; EXPERIMENTAL DESIGN</text>
+              <text x="90" y="110" fill="#8C6D5B" font-family="JetBrains Mono" font-size="7.2" font-weight="500" letter-spacing="0.08em">05–08 · APPLIED IMPLEMENTATION &amp; SCALING</text>
+
+              <!-- Static Base Connector Paths -->
+              <path d="M128 45 H146 M260 45 H278 M392 45 H410" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+              <path d="M468 70 V83 Q468 89 462 89 H78 Q72 89 72 95 V116" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+              <path d="M128 143 H146 M260 143 H278 M392 143 H410" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+
+              <!-- Animated Directional Flow Paths -->
+              <path d="M128 45 H146 M260 45 H278 M392 45 H410" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <path d="M468 70 V83 Q468 89 462 89 H78 Q72 89 72 95 V116" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <path d="M128 143 H146 M260 143 H278 M392 143 H410" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+
+              <!-- Inline Arrowheads -->
+              <path d="M142 41.5 L147.5 45 L142 48.5 Z" fill="#B49482"/>
+              <path d="M274 41.5 L279.5 45 L274 48.5 Z" fill="#B49482"/>
+              <path d="M406 41.5 L411.5 45 L406 48.5 Z" fill="#B49482"/>
+              <path d="M68.5 112 L72 117.5 L75.5 112 Z" fill="#B49482"/>
+              <path d="M142 139.5 L147.5 143 L142 146.5 Z" fill="#B49482"/>
+              <path d="M274 139.5 L279.5 143 L274 146.5 Z" fill="#B49482"/>
+              <path d="M406 139.5 L411.5 143 L406 146.5 Z" fill="#B49482"/>
+
+              <!-- Bridge Pill Badge -->
+              <rect x="199" y="81" width="142" height="16" rx="8" fill="#F8F6F3" stroke="#B49482" stroke-opacity="0.55" stroke-width="1"/>
+              <text x="270" y="91.5" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.7" font-weight="500">RESEARCH TO PRACTICE</text>
+
+              <!-- 8 Workflow Step Nodes -->
+              <rect x="16" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="72" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">01</text>
+              <text x="72" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">AI ADVANCES</text>
+              <text x="72" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Vision &amp; RL Focus</text>
+              <rect x="148" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="204" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">02</text>
+              <text x="204" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">PAPER REVIEW</text>
+              <text x="204" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Emerging Methods</text>
+              <rect x="280" y="20" width="112" height="50" rx="11" fill="#141315"/>
+              <text x="336" y="33" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="6.8" font-weight="500">03</text>
+              <text x="336" y="46.5" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8.4" font-weight="600">ALGO MAPPING</text>
+              <text x="336" y="59.5" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="7.0">Practical Use Cases</text>
+              <rect x="412" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65" stroke-width="1.1"/>
+              <text x="468" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">04</text>
+              <text x="468" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">EXPERIMENTS</text>
+              <text x="468" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Research Prototypes</text>
+              <rect x="16" y="118" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="72" y="131" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">05</text>
+              <text x="72" y="144.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">APPLIED BUILD</text>
+              <text x="72" y="157.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Algorithm Impl.</text>
+              <rect x="148" y="118" width="112" height="50" rx="11" fill="#141315"/>
+              <text x="204" y="131" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="6.8" font-weight="500">06</text>
+              <text x="204" y="144.5" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8.4" font-weight="600">BENCHMARKING</text>
+              <text x="204" y="157.5" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="7.0">Accuracy · Latency</text>
+              <rect x="280" y="118" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65" stroke-width="1.1"/>
+              <text x="336" y="131" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">07</text>
+              <text x="336" y="144.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">OPTIMIZATION</text>
+              <text x="336" y="157.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Compute Efficiency</text>
+              <rect x="412" y="118" width="112" height="50" rx="11" fill="#FBF7F4" stroke="#B49482" stroke-opacity="0.85" stroke-width="1.2"/>
+              <text x="468" y="131" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">08</text>
+              <text x="468" y="144.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.4" font-weight="600">SCALABLE ML</text>
+              <text x="468" y="157.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.0">Upgraded Models</text>
             </svg>`,
           rag: `
-            <svg class="w-full h-24" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M78 48 H122 M198 48 H242" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
-              <rect x="14" y="30" width="64" height="36" rx="9" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.25"/>
-              <text x="46" y="51" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8">DOCS</text>
-              <rect x="122" y="30" width="76" height="36" rx="9" fill="#141315"/>
-              <text x="160" y="51" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8">VECTOR DB</text>
-              <rect x="242" y="30" width="64" height="36" rx="9" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.7"/>
-              <text x="274" y="51" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8">GEMINI</text>
+            <svg class="w-full h-auto" viewBox="0 0 540 176" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Lane Labels -->
+              <text x="16" y="13" fill="#8C6D5B" font-family="JetBrains Mono" font-size="7.2" font-weight="500" letter-spacing="0.08em">01–04 · INGESTION &amp; LOCAL INDEXING</text>
+              <text x="16" y="104" fill="#8C6D5B" font-family="JetBrains Mono" font-size="7.2" font-weight="500" letter-spacing="0.08em">05–08 · RETRIEVAL &amp; SYNTHESIS</text>
+
+              <!-- Static Base Connector Paths -->
+              <path d="M128 45 H146 M260 45 H278 M392 45 H410" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+              <path d="M468 70 V81 Q468 87 462 87 H210 Q204 87 204 93 V110" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+              <path d="M128 137 H146 M260 137 H278 M392 137 H410" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+
+              <!-- Animated Directional Flow Paths -->
+              <path d="M128 45 H146 M260 45 H278 M392 45 H410" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <path d="M468 70 V81 Q468 87 462 87 H210 Q204 87 204 93 V110" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <path d="M128 137 H146 M260 137 H278 M392 137 H410" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+
+              <!-- Arrowheads (Inline, Zero Marker ID Collisions) -->
+              <path d="M142 41.5 L147.5 45 L142 48.5 Z" fill="#B49482"/>
+              <path d="M274 41.5 L279.5 45 L274 48.5 Z" fill="#B49482"/>
+              <path d="M406 41.5 L411.5 45 L406 48.5 Z" fill="#B49482"/>
+              <path d="M200.5 106 L204 111.5 L207.5 106 Z" fill="#B49482"/>
+              <path d="M142 133.5 L147.5 137 L142 140.5 Z" fill="#B49482"/>
+              <path d="M274 133.5 L279.5 137 L274 140.5 Z" fill="#B49482"/>
+              <path d="M406 133.5 L411.5 137 L406 140.5 Z" fill="#B49482"/>
+
+              <!-- Bridge Pill Badge -->
+              <rect x="290" y="79" width="92" height="16" rx="8" fill="#F8F6F3" stroke="#B49482" stroke-opacity="0.55" stroke-width="1"/>
+              <text x="336" y="89.5" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">LOAD FAISS INDEX</text>
+
+              <!-- ROW 1: Step 01 -->
+              <rect x="16" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="72" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">01</text>
+              <text x="72" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.6" font-weight="600">UPLOAD DOCS</text>
+              <text x="72" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.1">PDF·DOCX·MD·CSV</text>
+
+              <!-- ROW 1: Step 02 -->
+              <rect x="148" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="204" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">02</text>
+              <text x="204" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.6" font-weight="600">CHUNKING</text>
+              <text x="204" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.1">Recursive 1000/200</text>
+
+              <!-- ROW 1: Step 03 -->
+              <rect x="280" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65" stroke-width="1.1"/>
+              <text x="336" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">03</text>
+              <text x="336" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.6" font-weight="600">EMBEDDINGS</text>
+              <text x="336" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.1">gemini-embedding-2</text>
+
+              <!-- ROW 1: Step 04 (Dark Anchor) -->
+              <rect x="412" y="20" width="112" height="50" rx="11" fill="#141315"/>
+              <text x="468" y="33" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="6.8" font-weight="500">04</text>
+              <text x="468" y="46.5" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8.6" font-weight="600">LOCAL FAISS</text>
+              <text x="468" y="59.5" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="7.1">Saved to Disk</text>
+
+              <!-- ROW 2: Step 05 -->
+              <rect x="16" y="112" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="72" y="125" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">05</text>
+              <text x="72" y="138.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.6" font-weight="600">USER QUERY</text>
+              <text x="72" y="151.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.1">Natural Language</text>
+
+              <!-- ROW 2: Step 06 (Dark Anchor) -->
+              <rect x="148" y="112" width="112" height="50" rx="11" fill="#141315"/>
+              <text x="204" y="125" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="6.8" font-weight="500">06</text>
+              <text x="204" y="138.5" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8.6" font-weight="600">TOP-K SEARCH</text>
+              <text x="204" y="151.5" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="7.1">FAISS Similarity</text>
+
+              <!-- ROW 2: Step 07 -->
+              <rect x="280" y="112" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65" stroke-width="1.1"/>
+              <text x="336" y="125" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">07</text>
+              <text x="336" y="138.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.6" font-weight="600">GEMINI CHAT</text>
+              <text x="336" y="151.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.1">gemini-3.6-flash</text>
+
+              <!-- ROW 2: Step 08 (Warm Highlight Output) -->
+              <rect x="412" y="112" width="112" height="50" rx="11" fill="#FBF7F4" stroke="#B49482" stroke-opacity="0.85" stroke-width="1.2"/>
+              <text x="468" y="125" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">08</text>
+              <text x="468" y="138.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.6" font-weight="600">CITED ANSWER</text>
+              <text x="468" y="151.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.1">[Source X] + Modal</text>
             </svg>`,
           agentic: `
             <svg class="w-full h-24" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1843,6 +2091,91 @@ torch.onnx.export(
               <text x="160" y="51" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="8">ONNX FP16</text>
               <rect x="242" y="30" width="64" height="36" rx="9" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.7"/>
               <text x="274" y="51" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8">TensorRT</text>
+            </svg>`,
+          bubble: `
+            <svg class="w-full h-auto" viewBox="0 0 540 176" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Subtle Ambient Bubble Accents -->
+              <circle cx="516" cy="11" r="4.5" fill="#67E8F9" fill-opacity="0.28" stroke="#141315" stroke-opacity="0.14"/>
+              <circle cx="503" cy="14" r="2.8" fill="#D6B6A3" fill-opacity="0.45"/>
+
+              <!-- Lane Labels -->
+              <text x="16" y="13" fill="#8C6D5B" font-family="JetBrains Mono" font-size="7.2" font-weight="500" letter-spacing="0.08em">01–04 · SETUP &amp; INTERACTIVE POP</text>
+              <text x="16" y="104" fill="#8C6D5B" font-family="JetBrains Mono" font-size="7.2" font-weight="500" letter-spacing="0.08em">05–08 · SCORING, LOOP &amp; BEST</text>
+
+              <!-- Static Base Connector Paths -->
+              <path d="M128 45 H146 M260 45 H278 M392 45 H410" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+              <path d="M468 70 V110" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+              <path d="M412 137 H394 M280 137 H262 M148 137 H130" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+              <path d="M336 112 V95 Q336 89 330 89 H210 Q204 89 204 83 V72" stroke="#141315" stroke-opacity="0.16" stroke-width="1.3"/>
+
+              <!-- Animated Directional Flow Paths -->
+              <path d="M128 45 H146 M260 45 H278 M392 45 H410" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <path d="M468 70 V110" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <path d="M412 137 H394 M280 137 H262 M148 137 H130" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <path d="M336 112 V95 Q336 89 330 89 H210 Q204 89 204 83 V72" stroke="#67E8F9" stroke-opacity="0.9" stroke-width="1.5" class="svg-flow-line"/>
+
+              <!-- Arrowheads (Inline) -->
+              <path d="M142 41.5 L147.5 45 L142 48.5 Z" fill="#B49482"/>
+              <path d="M274 41.5 L279.5 45 L274 48.5 Z" fill="#B49482"/>
+              <path d="M406 41.5 L411.5 45 L406 48.5 Z" fill="#B49482"/>
+              <path d="M464.5 106 L468 111.5 L471.5 106 Z" fill="#B49482"/>
+              <path d="M398 133.5 L392.5 137 L398 140.5 Z" fill="#B49482"/>
+              <path d="M266 133.5 L260.5 137 L266 140.5 Z" fill="#B49482"/>
+              <path d="M134 133.5 L128.5 137 L134 140.5 Z" fill="#B49482"/>
+              <path d="M200.5 76 L204 70.5 L207.5 76 Z" fill="#0891B2"/>
+
+              <!-- Loop-Back Pill Badge & Branch Label -->
+              <rect x="228" y="81" width="84" height="16" rx="8" fill="#F8F6F3" stroke="#0891B2" stroke-opacity="0.45" stroke-width="1"/>
+              <text x="270" y="91.5" text-anchor="middle" fill="#0E7490" font-family="JetBrains Mono" font-size="6.7" font-weight="500">NO · NEXT WAVE</text>
+              <text x="270" y="131" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.5" font-weight="600">YES</text>
+
+              <!-- ROW 1: Step 01 -->
+              <rect x="16" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="72" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">01</text>
+              <text x="72" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.6" font-weight="600">SELECT MODE</text>
+              <text x="72" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.1">Calm·Classic·Rush</text>
+
+              <!-- ROW 1: Step 02 -->
+              <rect x="148" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="204" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">02</text>
+              <text x="204" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.6" font-weight="600">SPAWN BUBBLES</text>
+              <text x="204" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.1">Wobble Motion</text>
+
+              <!-- ROW 1: Step 03 (Dark Anchor) -->
+              <rect x="280" y="20" width="112" height="50" rx="11" fill="#141315"/>
+              <text x="336" y="33" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="6.8" font-weight="500">03</text>
+              <text x="336" y="46.5" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8.6" font-weight="600">POP INPUT</text>
+              <text x="336" y="59.5" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="7.1">Mouse·Touch·1–9</text>
+
+              <!-- ROW 1: Step 04 -->
+              <rect x="412" y="20" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65" stroke-width="1.1"/>
+              <text x="468" y="33" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">04</text>
+              <text x="468" y="46.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.6" font-weight="600">BUBBLE EFFECT</text>
+              <text x="468" y="59.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.1">Gold·Time·Burst</text>
+
+              <!-- ROW 2 (Right to Left): Step 05 -->
+              <rect x="412" y="112" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.65" stroke-width="1.1"/>
+              <text x="468" y="125" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">05</text>
+              <text x="468" y="138.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.6" font-weight="600">UPDATE STATE</text>
+              <text x="468" y="151.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.1">Score·Combo·Audio</text>
+
+              <!-- ROW 2: Step 06 (Dark Anchor Decision) -->
+              <rect x="280" y="112" width="112" height="50" rx="11" fill="#141315"/>
+              <text x="336" y="125" text-anchor="middle" fill="#D6B6A3" font-family="JetBrains Mono" font-size="6.8" font-weight="500">06</text>
+              <text x="336" y="138.5" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8.6" font-weight="600">TIMER = 0 ?</text>
+              <text x="336" y="151.5" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="7.1">Loop or Finish</text>
+
+              <!-- ROW 2: Step 07 -->
+              <rect x="148" y="112" width="112" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.22" stroke-width="1.1"/>
+              <text x="204" y="125" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">07</text>
+              <text x="204" y="138.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.6" font-weight="600">RESULT SCREEN</text>
+              <text x="204" y="151.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.1">Replay · Change</text>
+
+              <!-- ROW 2: Step 08 (Warm Highlight Output) -->
+              <rect x="16" y="112" width="112" height="50" rx="11" fill="#FBF7F4" stroke="#B49482" stroke-opacity="0.85" stroke-width="1.2"/>
+              <text x="72" y="125" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">08</text>
+              <text x="72" y="138.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.6" font-weight="600">PERSONAL BEST</text>
+              <text x="72" y="151.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.1">Local Storage</text>
             </svg>`,
         };
         return diagrams[type] || diagrams.rag;
@@ -2577,7 +2910,7 @@ torch.onnx.export(
         if (/(contact|email|phone|reach|hire|linkedin|github|location|shiraz)/.test(q)) {
           return {
             text:
-              'You can reach Mitra directly at mitrasafarinejad@gmail.com or +98 917 752 9281 (based in Shiraz, Iran), or send a quick message on the Contact page. She is also active on LinkedIn and GitHub.',
+              'You can reach Mitra directly at mitrasafarinejad@gmail.com (based in Shiraz, Iran), or send a quick message on the Contact page. She is also active on LinkedIn and GitHub.',
             refs: [
               { label: 'Contact Page →', tab: 'contact' },
               { label: 'Copy Email', action: 'copyEmail' },
@@ -2617,7 +2950,7 @@ torch.onnx.export(
             refs: [
               { label: 'AIEX Experience →', tab: 'experience', companyId: 'aiex' },
               { label: 'Education & Thesis →', tab: 'about' },
-              { label: 'Vision Benchmark →', tab: 'projects' },
+              { label: 'Vision Article →', tab: 'blog' },
             ],
           };
         }
@@ -2669,11 +3002,33 @@ torch.onnx.export(
           };
         }
 
-        // Personal Projects / GitHub queries
-        if (/(project|github|repo|documind|open-source|open source|portfolio)/.test(q)) {
+        // DocuMind RAG specific queries
+        if (/(documind|faiss|langchain|streamlit|citation)/.test(q)) {
           return {
             text:
-              'Mitra maintains open-source reference implementations on GitHub—including DocuMind (a Gemini-powered RAG assistant) alongside upcoming repositories for an Agentic Data Analyst with DeepEval and a YOLO + TensorRT benchmark.',
+              'DocuMind RAG is Mitra’s private AI knowledge assistant built with Python, Streamlit, LangChain (LCEL), Google Gemini (gemini-3.6-flash & gemini-embedding-2), and a disk-persisted FAISS index. It ingests PDF, DOCX, Markdown, TXT, and CSV files once and answers with verifiable inline [Source X] citations, match-score bars, a Source Evidence Inspector, multi-session Markdown export, and automatic English/Persian RTL/LTR rendering.',
+            refs: [
+              { label: 'View DocuMind RAG →', tab: 'projects' },
+            ],
+          };
+        }
+
+        // Bubble Game specific queries
+        if (/(bubble|game|arcade|typescript|vite)/.test(q)) {
+          return {
+            text:
+              'Bubble Game is a fast, responsive bubble-popping arcade game Mitra built with React, TypeScript, Vite, and Tailwind CSS. It includes three modes (Calm, Classic, Rush), special Gold/Time/Burst bubbles, combo scoring, mouse/touch & keyboard controls (1–9, P/Esc, M), Web Audio API feedback, and Local Storage personal bests.',
+            refs: [
+              { label: 'View Bubble Game →', tab: 'projects' },
+            ],
+          };
+        }
+
+        // Personal Projects / GitHub queries
+        if (/(project|github|repo|open-source|open source|portfolio)/.test(q)) {
+          return {
+            text:
+              'Mitra currently showcases two live open-source projects on GitHub: DocuMind RAG (a private AI knowledge assistant powered by Google Gemini, LangChain, Streamlit, and local FAISS persistence) and Bubble Game (a responsive React + TypeScript arcade game with Web Audio feedback).',
             refs: [
               { label: 'Personal Projects →', tab: 'projects' },
             ],
@@ -2887,7 +3242,7 @@ torch.onnx.export(
               <span class="self-start px-3 py-1 rounded-full bg-ink text-white font-mono text-[11px] shrink-0">${escapeHtml(exp.period)}</span>
             </div>
 
-            <div class="rounded-2xl bg-white/55 border border-ink/[0.07] px-3 py-2 overflow-hidden">
+            <div class="rounded-2xl bg-white/60 border border-ink/[0.07] p-2.5 overflow-hidden">
               ${getDiagramSVG(exp.visualType)}
             </div>
 
@@ -2918,7 +3273,7 @@ torch.onnx.export(
         const host = document.getElementById('project-filters');
         if (!host) return;
 
-        const categories = ['All', 'LLM & Agents', 'Computer Vision'];
+        const categories = ['All', ...new Set(PORTFOLIO_DATA.projects.map((p) => p.category))];
         host.innerHTML = categories
           .map((cat) => {
             const isActive = cat === activeProjectFilter;
@@ -2985,7 +3340,7 @@ torch.onnx.export(
                     ${escapeHtml(proj.title)}
                   </h3>
 
-                  <div class="rounded-2xl bg-white/55 border border-ink/[0.06] px-2 py-1.5 overflow-hidden">
+                  <div class="rounded-2xl bg-white/60 border border-ink/[0.06] p-2.5 overflow-hidden">
                     ${getDiagramSVG(proj.visualType)}
                   </div>
 
@@ -3198,7 +3553,9 @@ torch.onnx.export(
                 <span>${escapeHtml(exp.role)} — ${escapeHtml(exp.company)} (${escapeHtml(exp.location)})</span>
                 <span class="font-mono text-xs text-ink-muted">${escapeHtml(exp.period)}</span>
               </div>
-              <p class="text-xs text-ink-muted mt-1 leading-relaxed">${escapeHtml(exp.summary)}</p>
+              <ul class="mt-1.5 space-y-1 text-xs text-ink-muted leading-relaxed list-disc pl-4">
+                ${exp.achievements.map((a) => `<li>${escapeHtml(a)}</li>`).join('')}
+              </ul>
             </div>`
           )
           .join('');
