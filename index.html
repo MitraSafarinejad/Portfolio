@@ -839,7 +839,7 @@
 
             <!-- Centered Compact 1–2 Word Pills + Clean Input Bar -->
             <div class="flex-none pt-3 space-y-3">
-              <!-- 4 Ultra-Clean Centered Pills -->
+              <!-- Suggested Prompts -->
               <div id="suggested-prompts" class="flex flex-wrap items-center justify-center gap-2">
                 <!-- Populated from PORTFOLIO_DATA.suggestedPrompts -->
               </div>
@@ -1375,7 +1375,7 @@
        *   status ("Live on GitHub" | "In Progress"),
        *   summary, problem, architecture, tradeoffs,
        *   tags: [...], githubUrl: "https://github.com/...", demoUrl: "",
-       *   mediaUrl: "" (optional GIF/MP4/PNG path), visualType: "rag" | "agentic" | "vision"
+       *   mediaUrl: "" (optional GIF/MP4/PNG path), visualType: "rag" | "analytics" | "agentic" | "vision" | "bubble"
        */
       const PORTFOLIO_DATA = {
         profile: {
@@ -1392,6 +1392,10 @@
         },
 
         suggestedPrompts: [
+          {
+            label: 'AI Data Analyst',
+            query: 'How does the Analytics Monorepo AI Data Analyst project work?',
+          },
           {
             label: 'Experience',
             query: "Tell me about Mitra's work experience at Raadco, Houshyar24, AIEX, and Shine Tech.",
@@ -1541,6 +1545,25 @@
         ],
 
         projects: [
+          {
+            id: 'analytics-monorepo-demo',
+            title: 'Analytics Monorepo — Agentic AI Data Analyst',
+            category: 'LLM & Agents',
+            status: 'Live on GitHub',
+            visualType: 'analytics',
+            summary:
+              'Bilingual AI data analyst that turns uploaded CSV/Excel datasets and business documents into grounded answers, validated SQL, interactive charts, and an inspectable execution trace.',
+            problem:
+              'Business data and KPI rules often live in separate spreadsheets and documents. Unconstrained text-to-SQL agents can generate unsafe queries, unsupported numerical claims, and charts that diverge from the actual data.',
+            architecture:
+              'Three-service Docker Compose monorepo with a JavaScript/Chart.js frontend, a FastAPI API gateway, and a Python AI service. Gemini function calling drives a bounded ReAct loop over workspace-scoped SQLite datasets and a local FTS5/BM25 knowledge base. SQLGlot validates read-only queries and workspace table access. Charts are generated directly from executed SQL rows, with deterministic numeric grounding checks, execution traces, workspace authentication, and offline pytest suites in GitHub Actions.',
+            tradeoffs:
+              'Local SQLite and FTS5/BM25 keep deployment lightweight and remove the need for a separate vector database, trading dense semantic retrieval and horizontal scale for simplicity. Bounded tool calls, SQL self-correction, query limits, and read-only execution prioritize predictable, inspectable analytical results.',
+            tags: ['Gemini API', 'ReAct', 'FastAPI', 'SQLGlot', 'SQLite FTS5', 'Chart.js', 'Docker Compose', 'pytest'],
+            githubUrl: 'https://github.com/MitraSafarinejad/analytics-monorepo-demo',
+            demoUrl: '',
+            mediaUrl: '',
+          },
           {
             id: 'documind-rag-gemini',
             title: 'DocuMind RAG — Private AI Knowledge Assistant',
@@ -2071,6 +2094,29 @@ torch.onnx.export(
               <text x="468" y="125" text-anchor="middle" fill="#8C6D5B" font-family="JetBrains Mono" font-size="6.8" font-weight="500">08</text>
               <text x="468" y="138.5" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8.6" font-weight="600">CITED ANSWER</text>
               <text x="468" y="151.5" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="7.1">[Source X] + Modal</text>
+            </svg>`,
+          analytics: `
+            <svg class="w-full h-auto" viewBox="0 0 540 166" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M160 43 H198 M342 43 H380 M452 68 V85 H88 V104 M270 85 V104 M452 85 V104" stroke="#141315" stroke-opacity="0.22" stroke-width="1.5"/>
+              <path d="M160 43 H198 M342 43 H380 M452 68 V85 H88 V104 M270 85 V104 M452 85 V104" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <rect x="16" y="18" width="144" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.25"/>
+              <text x="88" y="39" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="10" font-weight="600">WEB UI</text>
+              <text x="88" y="54" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="8.5">Upload / Ask</text>
+              <rect x="198" y="18" width="144" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.25"/>
+              <text x="270" y="39" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="10" font-weight="600">FASTAPI</text>
+              <text x="270" y="54" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="8.5">API Gateway</text>
+              <rect x="380" y="18" width="144" height="50" rx="11" fill="#141315"/>
+              <text x="452" y="39" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="10" font-weight="600">REACT AGENT</text>
+              <text x="452" y="54" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="8.5">Gemini Tools</text>
+              <rect x="16" y="104" width="144" height="45" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.75"/>
+              <text x="88" y="123" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="9.5" font-weight="600">SQL SAFETY</text>
+              <text x="88" y="136" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="8.5">SQLGlot / SQLite</text>
+              <rect x="198" y="104" width="144" height="45" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.75"/>
+              <text x="270" y="123" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="9.5" font-weight="600">LOCAL RAG</text>
+              <text x="270" y="136" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="8.5">FTS5 / BM25</text>
+              <rect x="380" y="104" width="144" height="45" rx="11" fill="#FBF7F4" stroke="#B49482" stroke-opacity="0.85"/>
+              <text x="452" y="123" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="9.5" font-weight="600">GROUNDED OUTPUT</text>
+              <text x="452" y="136" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="8.5">Charts / Verification</text>
             </svg>`,
           agentic: `
             <svg class="w-full h-24" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -2906,8 +2952,19 @@ torch.onnx.export(
       function generateSmartReply(userText) {
         const q = userText.toLowerCase();
 
+        // Analytics Monorepo project queries
+        if (/(analytics[- ]monorepo|(?:ai|agentic) data analyst|sqlglot|fts5|chart\.js|text[- ]to[- ]sql|analytics (?:demo|project|repo)|data analyst (?:demo|project|repo))/.test(q)) {
+          return {
+            text:
+              'Analytics Monorepo is Mitra’s independent AI data analyst: a three-service FastAPI and Chart.js application with Gemini ReAct tool calling, workspace-scoped SQLGlot-validated SQLite queries, local FTS5/BM25 RAG, deterministic chart generation and numeric grounding verification. It supports English and Persian questions, CSV/Excel and document uploads, execution traces, and offline pytest checks in GitHub Actions.',
+            refs: [
+              { label: 'View Analytics Monorepo →', projectId: 'analytics-monorepo-demo' },
+            ],
+          };
+        }
+
         // Contact queries
-        if (/(contact|email|phone|reach|hire|linkedin|github|location|shiraz)/.test(q)) {
+        if (/(contact|email|phone|reach|hire|linkedin|location|shiraz)/.test(q) || (/github/.test(q) && !/(project|repo|open.source|portfolio)/.test(q))) {
           return {
             text:
               'You can reach Mitra directly at mitrasafarinejad@gmail.com (based in Shiraz, Iran), or send a quick message on the Contact page. She is also active on LinkedIn and GitHub.',
@@ -3028,7 +3085,7 @@ torch.onnx.export(
         if (/(project|github|repo|open-source|open source|portfolio)/.test(q)) {
           return {
             text:
-              'Mitra currently showcases two live open-source projects on GitHub: DocuMind RAG (a private AI knowledge assistant powered by Google Gemini, LangChain, Streamlit, and local FAISS persistence) and Bubble Game (a responsive React + TypeScript arcade game with Web Audio feedback).',
+              'Mitra showcases three projects on GitHub: Analytics Monorepo (a Gemini ReAct AI data analyst with SQLGlot safety, SQLite FTS5 RAG, and interactive charts), DocuMind RAG (a private AI knowledge assistant with local FAISS persistence), and Bubble Game (a responsive React + TypeScript arcade game).',
             refs: [
               { label: 'Personal Projects →', tab: 'projects' },
             ],
@@ -3082,7 +3139,10 @@ torch.onnx.export(
               btn.addEventListener('click', () => {
                 if (ref.action === 'copyEmail') copyEmail();
                 else if (ref.action === 'openCV') openModal('cv-modal');
-                else if (ref.tab) window.switchTab(ref.tab, ref.companyId || null);
+                else if (ref.projectId) {
+                  window.switchTab('projects');
+                  openProjectModal(ref.projectId);
+                } else if (ref.tab) window.switchTab(ref.tab, ref.companyId || null);
               });
               refRow.appendChild(btn);
             });

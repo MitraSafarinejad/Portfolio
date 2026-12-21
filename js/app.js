@@ -13,7 +13,7 @@
        *   status ("Live on GitHub" | "In Progress"),
        *   summary, problem, architecture, tradeoffs,
        *   tags: [...], githubUrl: "https://github.com/...", demoUrl: "",
-       *   mediaUrl: "" (optional GIF/MP4/PNG path), visualType: "rag" | "agentic" | "vision"
+       *   mediaUrl: "" (optional GIF/MP4/PNG path), visualType: "rag" | "analytics" | "agentic" | "vision"
        */
       const PORTFOLIO_DATA = window.PORTFOLIO_DATA;;
 
@@ -141,6 +141,29 @@
               <text x="160" y="51" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="8">VECTOR DB</text>
               <rect x="242" y="30" width="64" height="36" rx="9" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.7"/>
               <text x="274" y="51" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="8">GEMINI</text>
+            </svg>`,
+          analytics: `
+            <svg class="w-full h-auto" viewBox="0 0 540 166" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M160 43 H198 M342 43 H380 M452 68 V85 H88 V104 M270 85 V104 M452 85 V104" stroke="#141315" stroke-opacity="0.22" stroke-width="1.5"/>
+              <path d="M160 43 H198 M342 43 H380 M452 68 V85 H88 V104 M270 85 V104 M452 85 V104" stroke="#B49482" stroke-width="1.5" class="svg-flow-line"/>
+              <rect x="16" y="18" width="144" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.25"/>
+              <text x="88" y="39" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="10" font-weight="600">WEB UI</text>
+              <text x="88" y="54" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="8.5">Upload / Ask</text>
+              <rect x="198" y="18" width="144" height="50" rx="11" fill="#FFFFFF" stroke="#141315" stroke-opacity="0.25"/>
+              <text x="270" y="39" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="10" font-weight="600">FASTAPI</text>
+              <text x="270" y="54" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="8.5">API Gateway</text>
+              <rect x="380" y="18" width="144" height="50" rx="11" fill="#141315"/>
+              <text x="452" y="39" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono" font-size="10" font-weight="600">REACT AGENT</text>
+              <text x="452" y="54" text-anchor="middle" fill="#D6D3D1" font-family="JetBrains Mono" font-size="8.5">Gemini Tools</text>
+              <rect x="16" y="104" width="144" height="45" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.75"/>
+              <text x="88" y="123" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="9.5" font-weight="600">SQL SAFETY</text>
+              <text x="88" y="136" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="8.5">SQLGlot / SQLite</text>
+              <rect x="198" y="104" width="144" height="45" rx="11" fill="#FFFFFF" stroke="#B49482" stroke-opacity="0.75"/>
+              <text x="270" y="123" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="9.5" font-weight="600">LOCAL RAG</text>
+              <text x="270" y="136" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="8.5">FTS5 / BM25</text>
+              <rect x="380" y="104" width="144" height="45" rx="11" fill="#FBF7F4" stroke="#B49482" stroke-opacity="0.85"/>
+              <text x="452" y="123" text-anchor="middle" fill="#141315" font-family="JetBrains Mono" font-size="9.5" font-weight="600">GROUNDED OUTPUT</text>
+              <text x="452" y="136" text-anchor="middle" fill="#78747C" font-family="JetBrains Mono" font-size="8.5">Charts / Verification</text>
             </svg>`,
           agentic: `
             <svg class="w-full h-24" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -891,8 +914,19 @@
       function generateSmartReply(userText) {
         const q = userText.toLowerCase();
 
+        // Analytics Monorepo project queries
+        if (/(analytics[- ]monorepo|(?:ai|agentic) data analyst|sqlglot|fts5|chart\.js|text[- ]to[- ]sql|analytics (?:demo|project|repo)|data analyst (?:demo|project|repo))/.test(q)) {
+          return {
+            text:
+              'Analytics Monorepo is Mitra’s independent AI data analyst: a three-service FastAPI and Chart.js application with Gemini ReAct tool calling, workspace-scoped SQLGlot-validated SQLite queries, local FTS5/BM25 RAG, deterministic chart generation and numeric grounding verification. It supports English and Persian questions, CSV/Excel and document uploads, execution traces, and offline pytest checks in GitHub Actions.',
+            refs: [
+              { label: 'View Analytics Monorepo →', projectId: 'analytics-monorepo-demo' },
+            ],
+          };
+        }
+
         // Contact queries
-        if (/(contact|email|phone|reach|hire|linkedin|github|location|shiraz)/.test(q)) {
+        if (/(contact|email|phone|reach|hire|linkedin|location|shiraz)/.test(q) || (/github/.test(q) && !/(project|repo|open.source|portfolio)/.test(q))) {
           return {
             text:
               'You can reach Mitra directly at mitrasafarinejad@gmail.com (based in Shiraz, Iran), or send a quick message on the Contact page. She is also active on LinkedIn and GitHub.',
@@ -991,7 +1025,7 @@
         if (/(project|github|repo|documind|open-source|open source|portfolio)/.test(q)) {
           return {
             text:
-              'Mitra maintains open-source reference implementations on GitHub—including DocuMind (a Gemini-powered RAG assistant) alongside upcoming repositories for an Agentic Data Analyst with DeepEval and a YOLO + TensorRT benchmark.',
+              'Mitra showcases Analytics Monorepo (a Gemini ReAct AI data analyst with SQLGlot safety, SQLite FTS5 RAG, and interactive charts) and DocuMind (a Gemini-powered RAG assistant) on GitHub, alongside upcoming projects.',
             refs: [
               { label: 'Personal Projects →', tab: 'projects' },
             ],
@@ -1045,7 +1079,10 @@
               btn.addEventListener('click', () => {
                 if (ref.action === 'copyEmail') copyEmail();
                 else if (ref.action === 'openCV') openModal('cv-modal');
-                else if (ref.tab) window.switchTab(ref.tab, ref.companyId || null);
+                else if (ref.projectId) {
+                  window.switchTab('projects');
+                  openProjectModal(ref.projectId);
+                } else if (ref.tab) window.switchTab(ref.tab, ref.companyId || null);
               });
               refRow.appendChild(btn);
             });

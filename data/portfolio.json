@@ -13,6 +13,10 @@
   },
   "suggestedPrompts": [
     {
+      "label": "AI Data Analyst",
+      "query": "How does the Analytics Monorepo AI Data Analyst project work?"
+    },
+    {
       "label": "Experience",
       "query": "Tell me about Mitra's work experience at Raadco, Houshyar24, AIEX, and Shine Tech."
     },
@@ -215,6 +219,30 @@
     }
   ],
   "projects": [
+    {
+      "id": "analytics-monorepo-demo",
+      "title": "Analytics Monorepo — Agentic AI Data Analyst",
+      "category": "LLM & Agents",
+      "status": "Live on GitHub",
+      "visualType": "analytics",
+      "summary": "Bilingual AI data analyst that turns uploaded CSV/Excel datasets and business documents into grounded answers, validated SQL, interactive charts, and an inspectable execution trace.",
+      "problem": "Business data and KPI rules often live in separate spreadsheets and documents. Unconstrained text-to-SQL agents can generate unsafe queries, unsupported numerical claims, and charts that diverge from the actual data.",
+      "architecture": "Three-service Docker Compose monorepo with a JavaScript/Chart.js frontend, a FastAPI API gateway, and a Python AI service. Gemini function calling drives a bounded ReAct loop over workspace-scoped SQLite datasets and a local FTS5/BM25 knowledge base. SQLGlot validates read-only queries and workspace table access. Charts are generated directly from executed SQL rows, with deterministic numeric grounding checks, execution traces, workspace authentication, and offline pytest suites in GitHub Actions.",
+      "tradeoffs": "Local SQLite and FTS5/BM25 keep deployment lightweight and remove the need for a separate vector database, trading dense semantic retrieval and horizontal scale for simplicity. Bounded tool calls, SQL self-correction, query limits, and read-only execution prioritize predictable, inspectable analytical results.",
+      "tags": [
+        "Gemini API",
+        "ReAct",
+        "FastAPI",
+        "SQLGlot",
+        "SQLite FTS5",
+        "Chart.js",
+        "Docker Compose",
+        "pytest"
+      ],
+      "githubUrl": "https://github.com/MitraSafarinejad/analytics-monorepo-demo",
+      "demoUrl": "",
+      "mediaUrl": ""
+    },
     {
       "id": "documind-rag-gemini",
       "title": "DocuMind — Production RAG with Gemini",
