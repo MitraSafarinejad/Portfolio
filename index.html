@@ -1393,8 +1393,8 @@
 
         suggestedPrompts: [
           {
-            label: 'AI Data Analyst',
-            query: 'How does the Analytics Monorepo AI Data Analyst project work?',
+            label: 'Glance AI Analyst',
+            query: 'How does Glance combine business monitoring dashboards, data synchronization, and a grounded AI analyst?',
           },
           {
             label: 'Experience',
@@ -1546,23 +1546,19 @@
 
         projects: [
           {
-            id: 'analytics-monorepo-demo',
-            title: 'Analytics Monorepo — Agentic AI Data Analyst',
-            category: 'LLM & Agents',
-            status: 'Live on GitHub',
-            visualType: 'analytics',
-            summary:
-              'Bilingual AI data analyst that turns uploaded CSV/Excel datasets and business documents into grounded answers, validated SQL, interactive charts, and an inspectable execution trace.',
-            problem:
-              'Business data and KPI rules often live in separate spreadsheets and documents. Unconstrained text-to-SQL agents can generate unsafe queries, unsupported numerical claims, and charts that diverge from the actual data.',
-            architecture:
-              'Three-service Docker Compose monorepo with a JavaScript/Chart.js frontend, a FastAPI API gateway, and a Python AI service. Gemini function calling drives a bounded ReAct loop over workspace-scoped SQLite datasets and a local FTS5/BM25 knowledge base. SQLGlot validates read-only queries and workspace table access. Charts are generated directly from executed SQL rows, with deterministic numeric grounding checks, execution traces, workspace authentication, and offline pytest suites in GitHub Actions.',
-            tradeoffs:
-              'Local SQLite and FTS5/BM25 keep deployment lightweight and remove the need for a separate vector database, trading dense semantic retrieval and horizontal scale for simplicity. Bounded tool calls, SQL self-correction, query limits, and read-only execution prioritize predictable, inspectable analytical results.',
-            tags: ['Gemini API', 'ReAct', 'FastAPI', 'SQLGlot', 'SQLite FTS5', 'Chart.js', 'Docker Compose', 'pytest'],
-            githubUrl: 'https://github.com/MitraSafarinejad/analytics-monorepo-demo',
-            demoUrl: '',
-            mediaUrl: '',
+            id: "analytics-monorepo-demo",
+            title: "Glance — Business Monitoring Dashboard & AI Analyst",
+            category: "LLM & Agents",
+            status: "Live on GitHub",
+            visualType: "analytics",
+            summary: "A bilingual Persian/English analytics platform for small businesses, combining KPI monitoring, scheduled data synchronization, interactive dashboards, and a grounded conversational AI analyst.",
+            problem: "Small business managers need a consistent view of sales, finance, customers, and products across changing spreadsheets. Manual reporting and unconstrained LLM analysis can produce stale data, inconsistent KPI definitions, and unsupported numerical claims.",
+            architecture: "A three-service Docker Compose monorepo with a JavaScript/Chart.js frontend, FastAPI gateway, and Python AI service. A connector-based ingestion wizard supports CSV, XLSX, XLS, and read-only Google Sheets, with validated mappings, incremental updates, scheduled synchronization, and audit history. A shared semantic layer and deterministic metrics engine power KPI cards, period comparisons, ranked breakdowns, cross-filters, and freshness indicators. Gemini function calling drives a bounded ReAct agent with dashboard-aware tools, local FTS5/BM25 retrieval, SQLGlot-validated read-only SQL, numeric grounding checks, and execution traces. Persian RTL/Jalali and English LTR/Gregorian localization are supported, alongside workspace isolation, pytest and Playwright onboarding tests in GitHub Actions.",
+            tradeoffs: "Deterministic KPI calculations and simple dashboard questions bypass the LLM for consistency and lower inference cost. Scheduled Google Sheets snapshots with incremental database updates favor reliability over real-time streaming. SQLite and FTS5/BM25 keep the MVP lightweight at the expense of horizontal scalability and dense semantic retrieval.",
+            tags: ["Gemini API","ReAct","Semantic Layer","FastAPI","Google Sheets API","SQLGlot","SQLite FTS5","Chart.js","Docker Compose","pytest","Playwright"],
+            githubUrl: "https://github.com/MitraSafarinejad/analytics-monorepo-demo",
+            demoUrl: "",
+            mediaUrl: "",
           },
           {
             id: 'documind-rag-gemini',
@@ -2952,13 +2948,13 @@ torch.onnx.export(
       function generateSmartReply(userText) {
         const q = userText.toLowerCase();
 
-        // Analytics Monorepo project queries
-        if (/(analytics[- ]monorepo|(?:ai|agentic) data analyst|sqlglot|fts5|chart\.js|text[- ]to[- ]sql|analytics (?:demo|project|repo)|data analyst (?:demo|project|repo))/.test(q)) {
+        // Glance project queries
+        if (/(glance|analytics[- ]monorepo|(?:ai|agentic) data analyst|sqlglot|fts5|chart\.js|text[- ]to[- ]sql|analytics (?:demo|project|repo)|data analyst (?:demo|project|repo))/.test(q)) {
           return {
             text:
-              'Analytics Monorepo is Mitra’s independent AI data analyst: a three-service FastAPI and Chart.js application with Gemini ReAct tool calling, workspace-scoped SQLGlot-validated SQLite queries, local FTS5/BM25 RAG, deterministic chart generation and numeric grounding verification. It supports English and Persian questions, CSV/Excel and document uploads, execution traces, and offline pytest checks in GitHub Actions.',
+              "Glance is Mitra’s bilingual business monitoring platform and AI analyst. It combines deterministic KPI dashboards, scheduled Google Sheets synchronization, validated data ingestion, dashboard-aware Gemini ReAct tools, read-only SQL, local FTS5/BM25 retrieval, grounding verification, and pytest/Playwright tests.",
             refs: [
-              { label: 'View Analytics Monorepo →', projectId: 'analytics-monorepo-demo' },
+              { label: 'View Glance →', projectId: 'analytics-monorepo-demo' },
             ],
           };
         }
@@ -3085,7 +3081,7 @@ torch.onnx.export(
         if (/(project|github|repo|open-source|open source|portfolio)/.test(q)) {
           return {
             text:
-              'Mitra showcases three projects on GitHub: Analytics Monorepo (a Gemini ReAct AI data analyst with SQLGlot safety, SQLite FTS5 RAG, and interactive charts), DocuMind RAG (a private AI knowledge assistant with local FAISS persistence), and Bubble Game (a responsive React + TypeScript arcade game).',
+              'Mitra showcases three projects on GitHub: Glance (a bilingual KPI monitoring dashboard with scheduled data synchronization and a grounded AI analyst), DocuMind RAG (a private AI knowledge assistant with local FAISS persistence), and Bubble Game (a responsive React + TypeScript arcade game).',
             refs: [
               { label: 'Personal Projects →', tab: 'projects' },
             ],
