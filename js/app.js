@@ -914,13 +914,13 @@
       function generateSmartReply(userText) {
         const q = userText.toLowerCase();
 
-        // Analytics Monorepo project queries
-        if (/(analytics[- ]monorepo|(?:ai|agentic) data analyst|sqlglot|fts5|chart\.js|text[- ]to[- ]sql|analytics (?:demo|project|repo)|data analyst (?:demo|project|repo))/.test(q)) {
+        // Glance project queries
+        if (/(glance|analytics[- ]monorepo|(?:ai|agentic) data analyst|sqlglot|fts5|chart\.js|text[- ]to[- ]sql|analytics (?:demo|project|repo)|data analyst (?:demo|project|repo))/.test(q)) {
           return {
             text:
-              'Analytics Monorepo is Mitra’s independent AI data analyst: a three-service FastAPI and Chart.js application with Gemini ReAct tool calling, workspace-scoped SQLGlot-validated SQLite queries, local FTS5/BM25 RAG, deterministic chart generation and numeric grounding verification. It supports English and Persian questions, CSV/Excel and document uploads, execution traces, and offline pytest checks in GitHub Actions.',
+              "Glance is Mitra’s bilingual business monitoring platform and AI analyst. It combines deterministic KPI dashboards, scheduled Google Sheets synchronization, validated data ingestion, dashboard-aware Gemini ReAct tools, read-only SQL, local FTS5/BM25 retrieval, grounding verification, and pytest/Playwright tests.",
             refs: [
-              { label: 'View Analytics Monorepo →', projectId: 'analytics-monorepo-demo' },
+              { label: 'View Glance →', projectId: 'analytics-monorepo-demo' },
             ],
           };
         }
@@ -1025,7 +1025,7 @@
         if (/(project|github|repo|documind|open-source|open source|portfolio)/.test(q)) {
           return {
             text:
-              'Mitra showcases Analytics Monorepo (a Gemini ReAct AI data analyst with SQLGlot safety, SQLite FTS5 RAG, and interactive charts) and DocuMind (a Gemini-powered RAG assistant) on GitHub, alongside upcoming projects.',
+              'Mitra showcases Glance (a bilingual KPI monitoring dashboard with scheduled data synchronization and a grounded AI analyst) and DocuMind (a Gemini-powered RAG assistant) on GitHub, alongside upcoming projects.',
             refs: [
               { label: 'Personal Projects →', tab: 'projects' },
             ],
